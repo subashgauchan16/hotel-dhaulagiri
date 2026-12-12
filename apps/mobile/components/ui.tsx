@@ -10,12 +10,31 @@ export function T({ v = 'body', style, children, ...rest }: { v?: Variant; style
   return <Text {...rest} style={[s[v], style]}>{children}</Text>;
 }
 
-export function Screen({ children, scroll = true }: { children: React.ReactNode; scroll?: boolean }) {
+export function Screen({ children, scroll = true, footer, scrollRef }: { children: React.ReactNode; scroll?: boolean; footer?: React.ReactNode; scrollRef?: React.Ref<React.ComponentRef<typeof ScrollView>> }) {
   return (
     <SafeAreaView style={s.screen} edges={['top']}>
-      {scroll ? <ScrollView contentContainerStyle={s.pad} showsVerticalScrollIndicator={false}>{children}</ScrollView> : children}
+      {scroll ? <ScrollView ref={scrollRef} contentContainerStyle={s.pad} showsVerticalScrollIndicator={false}>{children}</ScrollView> : children}
+      {footer ? <View style={s.footer} pointerEvents="box-none">{footer}</View> : null}
     </SafeAreaView>
   );
+}
+
+/** Minus, count, plus: the count rolls up or down when it changes. */
+export function Stepper({ qty, onAdd, onRemove, label }: { qty: number; onAdd(): void; onRemove(): void; label: string }) {
+  const roll = useRef(new Animated.Value(0)).current;
+  const last = useRef(qty);
+  if (last.current !== qty) {
+    roll.setValue(qty > last.current ? 10 : -10); last.current = qty;
+    Animated.spring(roll, { toValue: 0, useNativeDriver: true, ...motion.spring }).start();
+  }
+  if (qty === 0) return (
+    <Pressable accessibilityRole="button" accessibilityLabel={`Add ${label} to basket`} onPress={onAdd} style={s.addBtn}><Text style={s.addPlus}>+</Text></Pressable>);
+  return (
+    <View style={s.stepper}>
+      <Pressable accessibilityRole="button" accessibilityLabel={`Remove one ${label}`} onPress={() => { tap(); onRemove(); }} hitSlop={6} style={s.stepBtn}><Text style={s.stepSign}>−</Text></Pressable>
+      <Animated.Text accessibilityLabel={`${qty} in basket`} style={[s.stepQty, { transform: [{ translateY: roll }] }]}>{qty}</Animated.Text>
+      <Pressable accessibilityRole="button" accessibilityLabel={`Add another ${label}`} onPress={onAdd} hitSlop={6} style={s.stepBtn}><Text style={s.stepSign}>+</Text></Pressable>
+    </View>);
 }
 
 /** A button that springs slightly under the finger. */
@@ -65,7 +84,14 @@ const s = StyleSheet.create({
   dim: { fontSize: 13.5, lineHeight: 19, color: color.ivoryDim },
   label: { fontFamily: fonts.label, fontSize: 12, letterSpacing: 2.4, textTransform: 'uppercase', color: color.ivory },
   nepali: { fontFamily: fonts.nepali, fontSize: 18, lineHeight: 26, color: color.gold },
-  pill: { borderWidth: 1, borderColor: color.ivory, borderRadius: radius.pill, paddingVertical: 12, paddingHorizontal: 20, alignItems: 'center' },
+  pill: { borderWidth: 1, borderColor: color.ivory, borderRadius: radius.pill, minHeight: 46, paddingVertical: 12, paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center' },
+  footer: { position: 'absolute', left: space.lg, right: space.lg, bottom: space.md },
+  addBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: color.rose, alignItems: 'center', justifyContent: 'center' },
+  addPlus: { fontFamily: fonts.display, color: color.charcoal, fontSize: 26, lineHeight: 28 },
+  stepper: { flexDirection: 'row', alignItems: 'center', height: 44, borderRadius: 22, backgroundColor: color.ivory, paddingHorizontal: 4, overflow: 'hidden' },
+  stepBtn: { width: 34, height: 36, alignItems: 'center', justifyContent: 'center' },
+  stepSign: { fontFamily: fonts.labelBold, fontSize: 22, lineHeight: 24, color: color.oxblood },
+  stepQty: { minWidth: 20, textAlign: 'center', fontFamily: fonts.labelBold, fontSize: 18, color: color.charcoal, fontVariant: ['tabular-nums'] },
   pillText: { fontFamily: fonts.label, fontSize: 13, letterSpacing: 2.2, textTransform: 'uppercase', color: color.ivory },
   price: { fontFamily: fonts.labelBold, color: color.ivory, fontVariant: ['tabular-nums'] },
   tag: { borderWidth: 1, borderStyle: 'dashed', borderColor: color.ivoryDim, borderRadius: 4, paddingHorizontal: 6, paddingVertical: 3 },

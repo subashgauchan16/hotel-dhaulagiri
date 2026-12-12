@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Image, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Image, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { CATEGORIES, itemBySlug, services, type MenuCategoryId, type MenuItem } from '@dhaulagiri/core';
-import { DemoNote, Pill, Price, Screen, T, Tag } from '@/components/ui';
+import { DemoNote, Pill, Price, Screen, Stepper, T, Tag } from '@/components/ui';
 import { media } from '@/lib/media';
 import { tap, useApp } from '@/lib/state';
 import { color, fonts, radius, space } from '@/lib/theme';
@@ -17,10 +17,18 @@ export default function Dining() {
   const [notice, setNotice] = useState('');
   useEffect(() => { services.menu.list().then(r => (r.ok ? setItems(r.data) : setFailed(r.error))); }, []);
   const shown = useMemo(() => (items ?? []).filter(i => (cat === 'all' || i.category === cat) && (i.name + i.nameNe + i.blurb).toLowerCase().includes(q.trim().toLowerCase())), [items, cat, q]);
+  const scroller = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const count = basket.reduce((n, l) => n + l.qty, 0);
+  const qtyOf = (slug: string) => basket.find(l => l.slug === slug)?.qty ?? 0;
   const total = basket.reduce((s, l) => s + (itemBySlug(l.slug)?.priceNpr ?? 0) * l.qty, 0);
 
   return (
-    <Screen>
+    <Screen scrollRef={scroller} footer={count > 0 ? (
+      <Pressable accessibilityRole="button" accessibilityLabel={`View basket, ${count} items, ${money(total)}`} onPress={() => { tap(); scroller.current?.scrollToEnd({ animated: true }); }} style={st.bar}>
+        <View style={st.badge}><T style={st.badgeText}>{count}</T></View>
+        <T v="label" style={{ color: color.charcoal, flex: 1, fontSize: 14 }}>View basket</T>
+        <T style={{ color: color.charcoal, fontFamily: fonts.labelBold, fontSize: 18 }}>{money(total)}</T>
+      </Pressable>) : null}>
       <T v="nepali">खाना खानुभयो?</T>
       <T v="display">The menu</T>
       <TextInput value={q} onChangeText={setQ} placeholder="Search dishes" placeholderTextColor={color.stone} accessibilityLabel="Search dishes" style={st.search} returnKeyType="search" />
@@ -46,7 +54,7 @@ export default function Dining() {
             <Price npr={i.priceNpr} status={i.priceStatus} size={19} />
             {i.listing === 'sample' && <View style={{ alignSelf: 'flex-start' }}><Tag label="Proposed item" /></View>}
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel={`Add ${i.name} to basket`} onPress={() => add(i.slug)} style={st.add}><T v="title" style={{ color: color.charcoal, fontSize: 24, lineHeight: 26 }}>+</T></Pressable>
+          <Stepper qty={qtyOf(i.slug)} label={i.name} onAdd={() => add(i.slug)} onRemove={() => remove(i.slug)} />
         </View>))}
 
       {basket.length > 0 && (
@@ -71,15 +79,17 @@ export default function Dining() {
 }
 const st = StyleSheet.create({
   search: { marginTop: space.lg, borderWidth: 1, borderColor: color.burgundy, borderRadius: radius.md, paddingHorizontal: space.lg, paddingVertical: 12, color: color.ivory, fontSize: 16 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.md, marginBottom: space.sm },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.md },
   chip: { borderWidth: 1, borderColor: color.ivoryDim, borderRadius: radius.pill, paddingVertical: 9, paddingHorizontal: 14 },
   chipOn: { backgroundColor: color.ivory, borderColor: color.ivory },
   skeleton: { height: 92, borderRadius: radius.md, backgroundColor: color.oxblood, marginTop: space.md, opacity: 0.6 },
-  item: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.md, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.burgundy },
+  item: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, marginTop: space.md, borderRadius: radius.lg, backgroundColor: color.oxblood, borderWidth: 1, borderColor: color.burgundy },
+  bar: { flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: color.rose, borderRadius: radius.pill, paddingVertical: 12, paddingHorizontal: space.lg, shadowColor: '#000', shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 8 },
+  badge: { minWidth: 26, height: 26, borderRadius: 13, backgroundColor: color.oxblood, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
+  badgeText: { color: color.ivory, fontFamily: fonts.labelBold, fontSize: 14, lineHeight: 16 },
   thumbWrap: { borderRadius: radius.md, overflow: 'hidden' },
   thumb: { width: 92, height: 72, backgroundColor: color.oxblood },
   noPhoto: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderStyle: 'dashed', borderColor: color.ivoryDim, borderRadius: radius.md },
-  add: { width: 44, height: 44, borderRadius: 22, backgroundColor: color.rose, alignItems: 'center', justifyContent: 'center' },
   basket: { backgroundColor: color.ivory, borderRadius: radius.lg, padding: space.lg, gap: space.md, marginTop: space.xl },
   line: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   dark: { color: color.charcoal },

@@ -15,6 +15,12 @@ const MEDIA: Record<string, number> = {
   'room-5.jpg': require('../../../assets/media/room-5.jpg'),
   'cabin-friends.jpg': require('../../../assets/media/cabin-friends.jpg'),
   'ad.jpg': require('../../../assets/media/ad.jpg'),
+  'story-1.jpg': require('../../../assets/media/story-1.jpg'),
+  'story-2.jpg': require('../../../assets/media/story-2.jpg'),
+  'story-3.jpg': require('../../../assets/media/story-3.jpg'),
+  'story-4.jpg': require('../../../assets/media/story-4.jpg'),
+  'story-5.jpg': require('../../../assets/media/story-5.jpg'),
+  'story-6.jpg': require('../../../assets/media/story-6.jpg'),
 };
 export const media = (name: string | null) => (name ? MEDIA[name] : undefined);
 /** The family advert film. */

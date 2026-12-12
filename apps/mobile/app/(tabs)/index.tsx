@@ -1,6 +1,6 @@
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
-import { DEMO_MEMBER, GREETING, MENU, TIERS, nextTier, t } from '@dhaulagiri/core';
+import { DEMO_MEMBER, GREETING, MENU, STORY_GUIDES, TIERS, nextTier, t } from '@dhaulagiri/core';
 import { DemoNote, DhakaStrip, Pill, Price, Screen, Section, T } from '@/components/ui';
 import { FamilyFilm } from '@/components/FamilyFilm';
 import { media } from '@/lib/media';
@@ -29,6 +29,15 @@ export default function Home() {
         <Pill label="Book a room" onPress={() => router.push('/stay')} style={{ flex: 1 }} />
         <Pill label="My card" onPress={() => router.push('/rewards')} style={{ flex: 1 }} />
       </View>
+
+      <Pressable accessibilityRole="button" accessibilityLabel="Our story: where Thakali food comes from" onPress={() => router.push('/story')} style={st.story}>
+        <Image source={media('story-1.jpg')} style={st.storyImg} resizeMode="cover" accessibilityIgnoresInvertColors />
+        <View style={{ flex: 1, gap: 2 }}>
+          <T v="nepali" style={{ fontSize: 14, lineHeight: 20, color: color.oxblood }}>{STORY_GUIDES.ne}</T>
+          <T v="title" style={{ color: color.charcoal, fontSize: 23, lineHeight: 25 }}>Where our food comes from</T>
+          <T v="label" style={{ color: color.oxblood, marginTop: 4 }}>Read our story  →</T>
+        </View>
+      </Pressable>
 
       <Section title="Our family" ne="हाम्रो परिवार">
         <FamilyFilm />
@@ -74,6 +83,8 @@ const st = StyleSheet.create({
   heroImg: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%' },
   heroShade: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(23,6,8,0.38)' },
   heroCopy: { padding: space.lg, gap: 6 },
+  story: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginTop: space.lg, backgroundColor: color.ivory, borderRadius: radius.lg, padding: space.md },
+  storyImg: { width: 104, height: 78, borderRadius: radius.md },
   quick: { flexDirection: 'row', gap: space.sm, marginTop: space.lg },
   card: { width: 190, borderRadius: radius.lg, overflow: 'hidden', backgroundColor: color.oxblood, borderWidth: 1, borderColor: color.burgundy },
   cardImg: { width: 190, height: 142 },

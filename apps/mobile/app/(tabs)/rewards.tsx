@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import { DEMO_MEMBER, REWARDS, TIERS, nextTier, services } from '@dhaulagiri/core';
+import { Coupon, QrCode, StampCard } from '@/components/Loyalty';
 import { MembershipCard } from '@/components/MembershipCard';
 import { DemoNote, DhakaStrip, Pill, Screen, Section, T, Tag } from '@/components/ui';
 import { tap } from '@/lib/state';
@@ -15,6 +16,8 @@ function CountUp({ to }: { to: number }) {
 
 export default function Rewards() {
   const m = DEMO_MEMBER, nt = nextTier(m.visits);
+  const ready = REWARDS.filter(r => m.stamps >= r.stamps).sort((a, b) => b.stamps - a.stamps)[0];
+  const next = REWARDS.filter(r => m.stamps < r.stamps).sort((a, b) => a.stamps - b.stamps)[0];
   const bar = useRef(new Animated.Value(0)).current;
   const [open, setOpen] = useState(false); const [notice, setNotice] = useState('');
   useEffect(() => { Animated.spring(bar, { toValue: Math.min(1, m.visits / 15), useNativeDriver: false, tension: 40, friction: 12 }).start(); }, [bar, m.visits]);
@@ -31,9 +34,15 @@ export default function Rewards() {
         <T v="dim">{nt ? `${nt.visitsToGo} more visits and you are ${nt.tier.name} (${nt.tier.meaning.toLowerCase()}).` : 'You are family.'}</T>
         {open && (<View style={{ gap: space.sm, marginTop: space.sm }}>
           <T>Member {m.id} · since {m.since} · {m.stamps} stamps</T>
-          <View style={st.qr}><T v="label" style={{ textAlign: 'center', color: color.ivoryDim }}>Your QR code appears here once membership is connected</T></View>
+          <QrCode value={`hotel-dhaulagiri:demo-member:${m.id}`} />
+          <T v="dim" style={{ textAlign: 'center' }}>Demonstration code. Staff will scan your own code here once membership is connected.</T>
         </View>)}
       </Pressable>
+
+      <View style={{ marginTop: space.lg }}>
+        <StampCard stamps={m.stamps} goal={next ? `${next.stamps - m.stamps} more and you unlock: ${next.title}.` : 'Every reward is unlocked.'} />
+      </View>
+      {ready ? <Coupon title={ready.title} detail={ready.detail} note="Sample reward · not valid yet" /> : null}
 
       <View style={st.tiers}>{TIERS.map(t => <View key={t.id} style={[st.tier, t.id === m.tier && { borderColor: color.gold }]}><T v="nepali" style={{ fontSize: 14 }}>{t.nameNe}</T><T v="title" style={{ fontSize: 20 }}>{t.name}</T><T v="dim" style={{ fontSize: 12 }}>{t.fromVisits}+ visits</T></View>)}</View>
       <DhakaStrip />

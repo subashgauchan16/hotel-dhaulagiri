@@ -9,3 +9,4 @@ export * from './data/rooms.ts';
 export * from './data/membership.ts';
 export * from './data/demo.ts';
 export * from './advert.ts';
+export * from './data/story.ts';

@@ -210,3 +210,19 @@ details[open] > summary { margin-bottom: 12px; }
 @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---- our story ---- */
+.story-lede { max-width: 52ch; color: var(--c-ivoryDim); }
+.chapters { list-style: none; display: grid; gap: clamp(36px, 6vw, 72px); margin-top: clamp(28px, 5vw, 56px); }
+.chapter { display: grid; gap: 20px; align-items: center; }
+.chapter img { width: 100%; height: auto; border-radius: 16px; display: block; }
+.chapter-copy { display: grid; gap: 10px; }
+.chapter-copy h2 { font-size: clamp(30px, 4.4vw, 52px); }
+.chapter-copy h3 { font-size: clamp(20px, 2.6vw, 28px); margin-top: 10px; }
+.chapter-copy p { max-width: 54ch; }
+.story-ne { font-weight: 500; font-size: 17px; line-height: 1.7; color: var(--c-ivoryDim); }
+.story-end { margin-top: 48px; }
+@media (min-width: 860px) {
+  .chapter { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .chapter:nth-child(even) img { order: 2; }
+}

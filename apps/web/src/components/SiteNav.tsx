@@ -5,7 +5,7 @@ import { CURRENCIES, type CurrencyCode } from '@dhaulagiri/core';
 import { useCurrency } from './Providers';
 
 const LINKS = [
-  { href: '/', label: 'Welcome' }, { href: '/menu', label: 'Menu' }, { href: '/stay', label: 'Stay' },
+  { href: '/', label: 'Welcome' }, { href: '/menu', label: 'Menu' }, { href: '/stay', label: 'Stay' }, { href: '/story', label: 'Our story' },
   { href: '/rewards', label: 'Rewards' }, { href: '/visit', label: 'Find us' },
 ];
 
