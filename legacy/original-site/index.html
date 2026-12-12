@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Dhaulagiri</title>
+<meta name="claude:search" content="Website for Hotel Dhaulagiri, a Thakali restaurant and hotel at Prithvi Chowk in Pokhara, Nepal. Swipe or scroll to move page by page: a walk-in film from the street to the table, veg, chicken and mutton thali pages, drinks, a Nepali TV advert, and a room booking request form with a currency switcher. Dark oxblood, full-screen cinematic restaurant and hotel site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Mukta:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a deck of full-screen pages. One swipe or scroll = one page; the first two moves play a film. Single theme by choice. */
+:root{
+  --ox:#3b0d13; --ox-deep:#170608; --cream:#f1e8d8; --ink:#21120f; --rose:#e39480; --brass:#c9a561;
+  --display:"Instrument Serif","Cormorant Garamond",Georgia,serif;
+  --label:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --nep:"Mukta","Noto Sans Devanagari","Kohinoor Devanagari",sans-serif;
+  --gut:clamp(18px,4.6vw,64px); --navh:92px; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--ox-deep);color:var(--cream);font:400 16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block} a{color:inherit}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.03em;line-height:.96;text-wrap:balance}
+.eyebrow{font:500 12px/1.4 var(--label);letter-spacing:.26em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid currentColor;border-radius:999px;padding:11px 20px;font:500 12px/1 var(--label);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;background:none;color:inherit;cursor:pointer}
+.pill.fill{background:var(--rose);border-color:var(--rose);color:var(--ink)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.np{font-family:var(--nep);font-weight:600;letter-spacing:0;line-height:1.25}
+.tag{display:inline-block;font:500 10px/1 var(--label);letter-spacing:.18em;text-transform:uppercase;border:1px dashed currentColor;border-radius:4px;padding:4px 6px;opacity:.75}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;padding:12px var(--gut) 10px;background:linear-gradient(rgba(23,6,8,.88),rgba(23,6,8,.55) 70%,rgba(23,6,8,0));pointer-events:none}
+.nav-r{grid-column:2;grid-row:1}
+.links{grid-column:1/-1;grid-row:2;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gut) * -1);padding:2px var(--gut)}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;font:500 12px/1 var(--label);letter-spacing:.18em;text-transform:uppercase;padding:9px 12px;border-radius:999px;border:1px solid rgba(241,232,216,.28);background:rgba(23,6,8,.4)}
+.links a[aria-current="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+@media (min-width:900px){:root{--navh:62px}.nav{grid-template-columns:auto 1fr auto}.links{grid-column:2;grid-row:1;justify-content:center;margin:0;padding:0}.links a{border-color:transparent;background:none}.nav-r{grid-column:3}}
+.nav>*{pointer-events:auto}
+.brand{display:grid;gap:5px;text-decoration:none}
+.brand b{font:600 clamp(16px,2vw,21px)/1 var(--label);letter-spacing:.2em;text-transform:uppercase}
+.brand small{font:500 9px/1 var(--label);letter-spacing:.32em;text-transform:uppercase;opacity:.85}
+.nav-r{display:flex;align-items:center;gap:10px}
+.cur{appearance:none;-webkit-appearance:none;background:rgba(23,6,8,.55);color:var(--cream);border:1px solid rgba(241,232,216,.6);border-radius:999px;padding:8px 12px;font:500 11px/1 var(--label);letter-spacing:.18em;text-transform:uppercase}
+.nav .pill{padding:9px 14px;font-size:11px;background:rgba(23,6,8,.35)}
+.dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:60;display:grid;gap:4px}
+.dots button{all:unset;cursor:pointer;width:18px;height:18px;display:grid;place-items:center}
+.dots button::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cream);opacity:.35;transition:all .3s}
+.dots button[aria-current="true"]::before{opacity:1;height:16px;border-radius:3px}
+.next{all:unset;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(23,6,8,.5);font:500 10px/1 var(--label);letter-spacing:.24em;text-transform:uppercase;color:var(--cream);white-space:nowrap}
+.next:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.next i{width:1px;height:18px;background:currentColor;transform-origin:top;animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.next[hidden]{display:none}
+</style>
+<header class="nav">
+  <a class="brand" href="#" data-go="0" aria-label="Hotel Dhaulagiri, back to start"><b>Hotel Dhaulagiri</b><small>Pure Thakali · Pokhara</small></a>
+  <nav class="links" id="links" aria-label="Pages">
+    <a href="#" data-go="0">Welcome</a><a href="#" data-go="3">Thali</a><a href="#" data-go="6">Bar</a><a href="#" data-go="7">Cabin</a><a href="#" data-go="8">Rooms</a><a href="#" data-go="9">Find us</a>
+  </nav>
+  <div class="nav-r">
+    <label><span style="position:absolute;left:-9999px">Show prices in</span>
+      <select class="cur" id="cur"><option value="NPR">Rs NPR</option><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option><option value="INR">₹ INR</option></select></label>
+    <a class="pill" href="#" data-go="8">Book</a>
+  </div>
+</header>
+<nav class="dots" id="dots" aria-label="Pages"></nav>
+<button class="next" id="next" type="button"><i></i><span>Swipe up or tap</span></button>
+
+<style>
+.deck{position:fixed;inset:0;overflow:hidden}
+.pg{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.pg.on{opacity:1;visibility:visible;transition:opacity .7s ease;z-index:2}
+.pg.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pg .rise{transform:translateY(26px);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.2,1) .15s,opacity .8s ease .15s}
+.pg.on .rise{transform:none;opacity:1}
+.pg.on .rise.d2{transition-delay:.3s}.pg.on .rise.d3{transition-delay:.45s}.pg.on .rise.d4{transition-delay:.6s}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(rgba(23,6,8,.55),rgba(23,6,8,0) 28%),linear-gradient(rgba(23,6,8,0) 42%,rgba(23,6,8,.92))}
+.copy{position:absolute;left:var(--gut);right:calc(var(--gut) + 14px);bottom:clamp(64px,11vh,110px);display:grid;gap:16px;justify-items:start}
+.copy h1,.copy h2{font-size:clamp(44px,8vw,112px);max-width:14ch}
+.copy p{max-width:36ch;color:rgba(241,232,216,.88)}
+.copy .row{display:flex;flex-wrap:wrap;gap:10px 14px}
+.clip{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:40;opacity:0;visibility:hidden;background:#100b0a}
+.clip.play{opacity:1;visibility:visible}
+</style>
+<video class="clip" id="walk-a" src="walk-a.mp4" muted playsinline preload="auto"></video>
+<video class="clip" id="walk-b" src="walk-b.mp4" muted playsinline preload="auto"></video>
+<video class="clip" id="back-a" src="back-a.mp4" muted playsinline preload="none"></video>
+<video class="clip" id="back-b" src="back-b.mp4" muted playsinline preload="none"></video>
+
+<main class="deck" id="deck">
+
+<!-- 0 street -->
+<section class="pg on" aria-label="Arrive">
+  <img class="bg" src="street.jpg" alt="Hotel Dhaulagiri at dusk: a three-storey grey brick building with red roof bands, a lit blue signboard and an open, glowing doorway.">
+  <div class="shade"></div>
+  <div class="copy">
+    <p class="np rise" style="font-size:clamp(20px,3vw,30px);color:var(--brass)">छ्याजालो · नमस्ते · स्वागत छ</p>
+    <h1 class="rise d2">Chajyalo. Come in, you are home.</h1>
+    <p class="rise d3">That is how we say hello in Thakali. Pure Thakali khana at Shivalaya Marga, Prithvi Chowk, Pokhara.</p>
+  </div>
+</section>
+
+<!-- 1 dining room -->
+<section class="pg" aria-label="Inside">
+  <img class="bg" src="room.jpg" alt="The dining room at night: wooden benches and tables, black wallpaper with gold flowers, oil lamps on the tables.">
+  <div class="shade"></div>
+  <div class="copy">
+    <p class="np rise" style="font-size:clamp(20px,3vw,30px);color:var(--brass)">आफ्नै घर जस्तो।</p>
+    <h2 class="rise d2">Sit anywhere. Tonight you are family.</h2>
+    <p class="rise d3">We are a Thakali family. Our food comes from Thak Khola, the valley below Dhaulagiri, and we cook it for you the way we cook it at home.</p>
+  </div>
+</section>
+
+<!-- 2 plate -->
+<section class="pg" aria-label="The table">
+  <img class="bg" src="plate.jpg" alt="A Thakali thali on a wooden table: rice ringed by dal, curry, vegetables, pickles, papad and curd, with a brass oil lamp behind.">
+  <div class="shade"></div>
+  <div class="copy">
+    <p class="np rise" style="font-size:clamp(22px,3.4vw,34px);color:var(--brass)">खाना खानुभयो?</p>
+    <h2 class="rise d2" style="font-style:italic">Khana khanu bhayo?</h2>
+    <p class="rise d3">“Have you eaten?” In Nepal that is how we ask if you are well. Sit down, we will bring the plate.</p>
+    <div class="row rise d4"><a class="pill fill" href="#" data-go="3">See the thalis</a><a class="pill" href="#" data-go="8">Book a room</a></div>
+  </div>
+</section>
+
+<!-- 3-5 thalis -->
+<style>
+.dish{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(10px,2.2vh,22px);padding:calc(var(--navh) + 10px) calc(var(--gut) + 8px) clamp(58px,9vh,88px) var(--gut);background:radial-gradient(110% 62% at 50% 0%,var(--c1),#120d0c 74%)}
+.dish .head{display:grid;justify-items:center;gap:2px;text-align:center}
+.dish .word{font:700 min(calc(86vw / (var(--n) * .5)),15vh)/.84 var(--label);text-transform:uppercase;color:#fff;transform:translateY(-16px);opacity:0;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s}
+.dish.on .word{transform:none;opacity:.95}
+.dish .head .np{font-size:clamp(17px,2.4vw,24px);color:rgba(255,255,255,.88)}
+.dish .frame{position:relative;min-height:0}
+.dish .shot{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:14px;border:1px solid rgba(201,165,97,.55);box-shadow:0 30px 70px -20px rgba(0,0,0,.8);transform:scale(.95);opacity:0;transition:transform 1s cubic-bezier(.2,.7,.2,1) .1s,opacity .8s ease .1s}
+.dish.on .shot{transform:none;opacity:1}
+.dish .info{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 20px}
+.dish .info h2{font-size:clamp(34px,5.4vw,60px)}
+.dish .info p{grid-column:1/-1;max-width:52ch;color:rgba(255,255,255,.9);font-size:15px}
+.dish .num{font:500 12px/1 var(--label);letter-spacing:.26em;grid-column:1/-1;opacity:.85}
+.price{font:600 clamp(30px,5vw,54px)/1 var(--label);letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<section class="pg dish" style="--c1:#2f7a45;--n:3" aria-label="Veg thali">
+  <div class="head"><div class="word" aria-hidden="true">Veg</div><p class="np">शाकाहारी थाली</p></div>
+  <div class="frame"><img class="shot" src="thali-veg.jpg" alt="Veg thali: a dome of rice with dal, vegetable curries, greens, pickles, papad and curd on a steel plate."></div>
+  <div class="info rise"><span class="num">Thali 01 / 03</span><h2>Veg Thali</h2><span class="price" data-npr="300"></span>
+    <p>Rice, dal, seasonal vegetable curries, saag, pickles, papad and curd. No meat, nothing missing.</p></div>
+</section>
+<section class="pg dish" style="--c1:#b9661c;--n:7" aria-label="Chicken thali">
+  <div class="head"><div class="word" aria-hidden="true">Chicken</div><p class="np">कुखुराको थाली</p></div>
+  <div class="frame"><img class="shot" src="thali-chicken.jpg" alt="Chicken thali: the full set with a bowl of chicken curry."></div>
+  <div class="info rise"><span class="num">Thali 02 / 03</span><h2>Chicken Thali</h2><span class="price" data-npr="450"></span>
+    <p>The full set, with a bowl of kukhura ko masu: chicken curry to spoon over the rice.</p></div>
+</section>
+<section class="pg dish" style="--c1:#8e1d25;--n:6" aria-label="Mutton thali">
+  <div class="head"><div class="word" aria-hidden="true">Mutton</div><p class="np">खसीको थाली</p></div>
+  <div class="frame"><img class="shot" src="thali-mutton.jpg" alt="Mutton thali: the full set with a bowl of mutton curry."></div>
+  <div class="info rise"><span class="num">Thali 03 / 03</span><h2>Mutton Thali</h2><span class="price" data-npr="550"></span>
+    <p>The full set, with khasi ko masu: the mutton curry a Thakali kitchen is judged by.</p></div>
+</section>
+
+<!-- 6 bar and bites -->
+<style>
+.bar{background:radial-gradient(110% 80% at 50% 30%,#4a1118,var(--ox-deep) 80%);display:grid;grid-template-rows:auto 1fr;padding:calc(var(--navh) + 14px) 0 58px}
+.bar header{padding:0 var(--gut);display:grid;gap:8px}
+.bar h2{font-size:clamp(38px,6vw,76px)}
+.shelf{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px var(--gut) 8px;align-items:stretch;min-height:0;scrollbar-width:none}
+.shelf::-webkit-scrollbar{display:none}
+.item{flex:0 0 min(72vw,330px);min-width:0;scroll-snap-align:center;display:grid;grid-template-rows:1fr auto;gap:12px;perspective:900px;min-height:0}
+.stand{position:relative;min-height:0;display:grid;place-items:center;border-radius:14px;background:linear-gradient(160deg,rgba(241,232,216,.1),rgba(241,232,216,.02));border:1px solid rgba(241,232,216,.14);overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out}
+.stand img{max-height:100%;min-height:0;width:auto;object-fit:contain;filter:drop-shadow(0 24px 22px rgba(0,0,0,.55))}
+.stand .bottle{height:92%;animation:sway 7s ease-in-out infinite;transform-origin:50% 60%}
+.item:nth-child(3) .bottle{animation-delay:-3.5s}
+@keyframes sway{0%,100%{transform:translateZ(40px) rotateY(-22deg) rotateZ(-2deg)}50%{transform:translateZ(40px) rotateY(22deg) rotateZ(2deg)}}
+.stand .food{width:112%;max-width:none;height:100%;object-fit:cover;filter:none;animation:drift 9s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:scale(1.04) rotate(-1.5deg)}50%{transform:scale(1.14) rotate(1.5deg)}}
+.stand::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),rgba(255,255,255,0) 38%);pointer-events:none}
+.item .meta{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.item h3{font-size:28px}
+.item .price{font-size:24px}
+.item small{grid-column:1/-1;color:rgba(241,232,216,.75);font-size:13.5px}
+@media (min-width:900px){.shelf{justify-content:center}.item{flex-basis:340px}}
+</style>
+<section class="pg bar" aria-label="Bar and bites">
+  <header class="rise"><p class="eyebrow" style="color:var(--rose)">From the kitchen and the bar</p><h2>Something with it?</h2><p class="np" style="color:rgba(241,232,216,.85)">अरू केही लिनुहुन्छ?</p></header>
+  <div class="shelf rise d2" id="shelf">
+    <article class="item"><div class="stand"><img class="food" src="chilli.jpg" alt="Chicken chilli: fried chicken tossed with peppers, onion and green chilli."></div>
+      <div class="meta"><h3>Chicken Chilli</h3><span class="price" data-npr="350"></span><small>Fried chicken, peppers, onion, green chilli. <span class="tag">Sample price</span></small></div></article>
+    <article class="item"><div class="stand"><img class="bottle" src="gorkha.webp" alt="A cold bottle of Gorkha Strong beer."></div>
+      <div class="meta"><h3>Gorkha Strong</h3><span class="price" data-npr="550"></span><small>650 ml bottle, served cold. <span class="tag">Sample price</span></small></div></article>
+    <article class="item"><div class="stand"><img class="bottle" src="tuborg.webp" alt="A cold bottle of Tuborg lager."></div>
+      <div class="meta"><h3>Tuborg</h3><span class="price" data-npr="500"></span><small>Premium lager, served cold. <span class="tag">Sample price</span></small></div></article>
+  </div>
+</section>
+
+<!-- 7 cabin + TV advert -->
+<style>
+.cabin .bg{filter:brightness(.42) saturate(.9)}
+.cabin-in{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:clamp(16px,3vh,28px);padding:calc(var(--navh) + 8px) var(--gut) 60px;text-align:center}
+.tv{position:relative;width:min(100%,calc((100vh - 370px) * 16 / 9),860px);min-width:240px;aspect-ratio:16/9;background:#000;border-radius:10px;border:6px solid #0b0b0c;box-shadow:0 0 0 1px #2a2a2c,0 30px 80px rgba(0,0,0,.7),0 0 90px rgba(227,148,128,.18);overflow:hidden}
+.tv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tv::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 45%,rgba(0,0,0,.7));pointer-events:none}
+.tv .ne{position:absolute;left:0;right:0;bottom:22%;z-index:1;font:800 clamp(26px,7vw,70px)/1.05 var(--nep);color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.tv .ne b{color:#ff5a4d}
+.tv .ne,.tv .sub{text-align:center;margin:0;max-width:none}
+.tv .sub{position:absolute;left:8px;right:8px;bottom:6%;z-index:1;font:500 clamp(11px,2vw,18px)/1.25 var(--body);color:#fff}
+.tv .sub span{background:rgba(0,0,0,.6);padding:3px 9px;border-radius:3px}
+.snd{all:unset;position:absolute;z-index:2;top:8px;right:8px;cursor:pointer;font:500 10px/1 var(--label);letter-spacing:.18em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;padding:7px 9px;border-radius:999px}
+.snd:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.cabin h2{font-size:clamp(34px,5.4vw,64px)}
+.cabin p{max-width:46ch;color:rgba(241,232,216,.88)}
+</style>
+<section class="pg cabin" aria-label="The cabin">
+  <img class="bg" src="cabin-friends.jpg" alt="A group of friends sharing thalis in the booth seating beside reception.">
+  <div class="cabin-in">
+    <div class="tv rise" id="tv">
+      <video id="adv" src="ad.mp4" poster="ad.jpg" muted playsinline loop preload="metadata" aria-label="Hotel Dhaulagiri advert: our family greets you at the door, serves a thali, pours for a table of friends, then a close view of the plate."></video>
+      <p class="ne" id="ad-ne">छ्याजालो<b>।</b></p><p class="sub"><span id="ad-sub">Chajyalo. Welcome, from our family.</span></p>
+      <button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button>
+    </div>
+    <p class="np rise d2" style="font-size:clamp(18px,2.6vw,26px);color:var(--brass)">सबै जना आउनुहोस्।</p>
+    <h2 class="rise d2">Bring everyone. The cabin is yours.</h2>
+    <p class="rise d3">Booth seating for groups, right beside reception, with the big screen in the corner.</p>
+  </div>
+</section>
+
+<!-- 8 rooms + booking -->
+<style>
+.stay{background:var(--ox)}
+.stay-in{max-width:1180px;margin:0 auto;padding:calc(var(--navh) + 20px) var(--gut) 90px;display:grid;gap:26px}
+.stay h2{font-size:clamp(40px,6.4vw,84px)}
+.amen{display:flex;flex-wrap:wrap;gap:8px}
+.amen span{font:500 11px/1 var(--label);letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(241,232,216,.4);border-radius:999px;padding:8px 12px}
+.types{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--gut) * -1);padding:4px var(--gut) 10px;scrollbar-width:thin}
+.type{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 min(74vw,270px);min-width:0;scroll-snap-align:center;background:var(--cream);color:var(--ink);border-radius:12px;overflow:hidden;display:grid;border:3px solid transparent;transition:border-color .25s,transform .25s}
+.type img{aspect-ratio:4/3;width:100%;object-fit:cover}
+.type div{padding:12px 14px 14px;display:grid;gap:4px}
+.type h3{font-size:27px}
+.type small{font-size:13px;color:rgba(33,18,15,.72)}
+.type .price{font-size:22px;margin-top:4px}
+.type .price i{font:400 12px var(--body);font-style:normal;letter-spacing:0;opacity:.7}
+.type[aria-pressed="true"]{border-color:var(--rose);transform:translateY(-4px)}
+.type:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.book{background:var(--cream);color:var(--ink);border-radius:14px;padding:clamp(16px,3vw,30px);display:grid;gap:20px;color-scheme:light}
+.book h3{font-size:clamp(30px,4vw,44px)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fields label{display:grid;gap:6px;font:500 11px/1 var(--label);letter-spacing:.2em;text-transform:uppercase}
+.fields input{font:400 16px var(--body);padding:11px 12px;border:1px solid rgba(33,18,15,.3);border-radius:8px;background:#fff;color:var(--ink);min-width:0;width:100%}
+.floors{display:grid;gap:10px}
+.floor{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center}
+.floor>span{font:500 11px/1.2 var(--label);letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.floor div{display:flex;flex-wrap:wrap;gap:6px}
+.rm{all:unset;box-sizing:border-box;cursor:pointer;min-width:52px;text-align:center;padding:9px 6px 7px;border-radius:8px;border:1px solid rgba(33,18,15,.3);font:600 15px/1 var(--label);letter-spacing:.06em;font-variant-numeric:tabular-nums;display:grid;gap:3px}
+.rm small{font:500 9px/1 var(--label);letter-spacing:.12em;opacity:.7}
+.rm:disabled{opacity:.28;cursor:not-allowed}
+.rm[aria-pressed="true"]{background:var(--ox);color:var(--cream);border-color:var(--ox)}
+.rm:focus-visible{outline:2px solid #a2452f;outline-offset:2px}
+.sum{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:baseline;border-top:1px solid rgba(33,18,15,.18);padding-top:16px}
+.sum .price{font-size:clamp(30px,5vw,46px)}
+.sum small{grid-column:1/-1;color:rgba(33,18,15,.7);font-size:13px}
+.book .pill.fill{justify-self:start;background:var(--ox);border-color:var(--ox);color:var(--cream);font-size:13px;padding:14px 22px}
+.slip{background:#fff;border:1px dashed rgba(33,18,15,.4);border-radius:10px;padding:14px 16px;display:grid;gap:10px}
+.slip pre{margin:0;white-space:pre-wrap;font:400 14.5px/1.5 var(--body)}
+.slip[hidden]{display:none}
+.err{color:#a3232b;font-size:14px;min-height:1em}
+.note{font-size:13px;color:rgba(241,232,216,.72);max-width:70ch}
+</style>
+<section class="pg scroll stay" aria-label="Rooms and booking">
+  <div class="stay-in">
+    <header style="display:grid;gap:14px"><p class="eyebrow" style="color:var(--rose)">Rooms 201–208 · 301–308 · 401</p><h2>Stay the night. We will keep a bed for you.</h2><p class="np" style="color:var(--brass);font-size:20px">यहीँ बास बस्नुहोस्।</p>
+      <div class="amen"><span>Attached bathroom</span><span>Wi-Fi</span><span>TV</span><span>In every room</span></div></header>
+    <div class="types" id="types"></div>
+    <form class="book" id="book" novalidate>
+      <h3>Request a room</h3>
+      <div class="fields">
+        <label for="in">Check in<input id="in" type="date" required></label>
+        <label for="out">Check out<input id="out" type="date" required></label>
+        <label for="guests">Guests<input id="guests" type="number" min="1" max="5" value="2" required></label>
+        <label for="name">Your name<input id="name" type="text" autocomplete="name" required></label>
+        <label for="phone">Phone or WhatsApp<input id="phone" type="tel" autocomplete="tel" required></label>
+      </div>
+      <div><p class="eyebrow" style="margin-bottom:10px">Pick a room <span id="pick-type" style="opacity:.7"></span></p><div class="floors" id="floors"></div></div>
+      <div class="sum"><span id="sum-line">Choose dates and a room</span><span class="price" id="sum-total"></span>
+        <small>You pay at the hotel in Nepali rupees. Other currencies are estimates. Room prices and which room has how many beds are samples until the hotel confirms them.</small></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="pill fill" type="submit">Create booking request</button>
+      <div class="slip" id="slip" hidden>
+        <pre id="slip-text"></pre>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="pill" type="button" id="copy">Copy request</button><span id="copied" style="font-size:13px"></span></div>
+        <p style="font-size:14px">This is a request, not a confirmed booking. Nothing has been sent. Call or message the hotel with it: <b>061-527076</b>, <b>981-6174479</b> or <b>985-6015405</b>.</p>
+      </div>
+    </form>
+    <a class="pill" href="#" data-go="9" style="justify-self:start">Next: find us</a>
+    <p class="note">Room pictures are AI renderings based on a photo of our five-bed room, to show the layout of each size.</p>
+  </div>
+</section>
+
+<!-- 9 visit -->
+<style>
+.visit .bg{filter:brightness(.5)}
+.visit-in{position:absolute;inset:0;display:grid;align-content:end;gap:clamp(24px,5vh,56px);padding:calc(var(--navh) + 10px) var(--gut) 58px;background:linear-gradient(rgba(23,6,8,.2),rgba(11,6,7,.94) 70%)}
+.visit h2{font-size:clamp(50px,9vw,132px);text-align:center}.visit-in>.np{text-align:center}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px var(--gut);border-top:1px solid rgba(241,232,216,.2);padding-top:20px}
+.cols h3{font:500 11px/1 var(--label);letter-spacing:.26em;text-transform:uppercase;color:var(--brass);margin-bottom:10px}
+.cols p,.cols li{font-size:15px;line-height:1.55}
+.cols ul{list-style:none}.cols .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cols .rowp{display:flex;justify-content:space-between;gap:16px;max-width:230px}
+.fine{font:500 10px/1.5 var(--label);letter-spacing:.18em;text-transform:uppercase;color:rgba(241,232,216,.6)}
+@media (max-width:720px){.cols{grid-template-columns:1fr 1fr}.cols>div:first-child{grid-column:1/-1}.visit h2,.visit-in>.np{text-align:left}}
+</style>
+<section class="pg visit" aria-label="Visit">
+  <img class="bg" src="street.jpg" alt="">
+  <div class="visit-in">
+    <p class="np rise" style="font-size:clamp(20px,3vw,30px);color:var(--brass);text-align:inherit">फेरि भेटौंला। छ्याजालो।</p>
+    <h2 class="rise d2">See you at Prithvi Chowk.</h2>
+    <div class="cols rise d2">
+      <div><h3>Find us</h3><p>Hotel Dhaulagiri, Shivalaya Marga, Prithvi Chowk, Pokhara, Nepal<br><a href="https://www.google.com/maps/search/?api=1&query=Hotel+Dhaulagiri+Prithvi+Chowk+Pokhara">Open in Google Maps</a></p></div>
+      <div><h3>Call</h3><ul><li><a class="num" href="tel:+97761527076">061-527076</a></li><li><a class="num" href="tel:+9779816174479">981-6174479</a></li><li><a class="num" href="tel:+9779856015405">985-6015405</a></li></ul></div>
+      <div><h3>Thali</h3><ul><li class="rowp"><span>Veg</span><span class="num" data-npr="300"></span></li><li class="rowp"><span>Chicken</span><span class="num" data-npr="450"></span></li><li class="rowp"><span>Mutton</span><span class="num" data-npr="550"></span></li></ul></div>
+    </div>
+    <p class="fine">Opening film, room pictures and the advert are AI renderings made from photos of the hotel and our family · Currency estimates use Nepal Rastra Bank rates of 11 Dec 2026</p>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  /* ---------- currency ---------- */
+  const RATE = { NPR: 1, USD: 148.7, GBP: 193, EUR: 161.6, INR: 1.6 }, SIGN = { NPR: 'Rs ', USD: '$', GBP: '£', EUR: '€', INR: '₹' };
+  let cur = RATE[store.get('hd-cur')] ? store.get('hd-cur') : 'NPR';
+  const money = npr => { const v = npr / RATE[cur]; return SIGN[cur] + (cur === 'NPR' || cur === 'INR' ? Math.round(v).toLocaleString('en') : v.toFixed(2)); };
+  function paintPrices() { $$('[data-npr]').forEach(el => { el.textContent = money(+el.dataset.npr); }); }
+  const curSel = $('#cur'); curSel.value = cur;
+  curSel.addEventListener('change', () => { cur = curSel.value; store.set('hd-cur', cur); paintPrices(); renderTypes(); summary(); });
+
+  /* ---------- deck ---------- */
+  const pages = $$('.pg'), dots = $('#dots'), nextBtn = $('#next');
+  const CLIPS = { '0>1': ['walk-a', 1.5], '1>2': ['walk-b', 1.35], '1>0': ['back-a', 2], '2>1': ['back-b', 1.8] };
+  let at = 0, busy = false;
+  pages.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Page ' + (i + 1) + ': ' + p.getAttribute('aria-label')); b.addEventListener('click', () => go(i)); dots.append(b); });
+  function mark() {
+    [...dots.children].forEach((b, i) => b.setAttribute('aria-current', i === at));
+    const sec = at < 3 ? 0 : at < 6 ? 3 : at;
+    $$('#links a').forEach(a => { const on = +a.dataset.go === sec; a.setAttribute('aria-current', on); if (on) a.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+    nextBtn.hidden = at === pages.length - 1 || pages[at].classList.contains('scroll');
+    nextBtn.lastElementChild.textContent = at === 0 ? 'Swipe up to step inside' : 'Next';
+    tvRun(pages[at].classList.contains('cabin'));
+  }
+  function show(n) {
+    pages[at].classList.remove('on'); pages[n].classList.add('on'); pages[n].scrollTop = 0; at = n; mark();
+    setTimeout(() => { busy = false; }, 650);
+  }
+  function go(n) {
+    if (busy || n === at || n < 0 || n >= pages.length) return;
+    busy = true;
+    const c = CLIPS[at + '>' + n];
+    if (!c || calm) return show(n);
+    const v = document.getElementById(c[0]); let done = false;
+    const finish = () => { if (done) return; done = true; show(n); setTimeout(() => v.classList.remove('play'), 250); };
+    pages[at].querySelectorAll('.rise').forEach(e => { e.style.transition = 'opacity .3s'; e.style.opacity = 0; setTimeout(() => { e.style.transition = ''; e.style.opacity = ''; }, 1500); });
+    try { v.currentTime = 0; } catch (e) {}
+    v.playbackRate = c[1]; v.onended = finish; v.onclick = finish;
+    const p = v.play();
+    if (p && p.then) p.then(() => v.classList.add('play')).catch(finish); else v.classList.add('play');
+    setTimeout(finish, 6500);
+  }
+  const step = d => go(at + d);
+  const room = (el, d) => el.classList.contains('scroll') && (d > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 4 : el.scrollTop > 4);
+  let wheelAt = 0;
+  addEventListener('wheel', e => {
+    if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    const d = Math.sign(e.deltaY); if (!d || room(pages[at], d)) return;
+    e.preventDefault(); const t = Date.now(); if (t - wheelAt < 900 || Math.abs(e.deltaY) < 12) return; wheelAt = t; step(d);
+  }, { passive: false });
+  let ty = 0, tx = 0, edge = 0;
+  addEventListener('touchstart', e => { const t = e.touches[0]; ty = t.clientY; tx = t.clientX; const el = pages[at]; edge = (room(el, 1) ? 0 : 1) | (room(el, -1) ? 0 : 2); }, { passive: true });
+  addEventListener('touchmove', e => { if (!pages[at].classList.contains('scroll') && !e.target.closest('.shelf')) e.preventDefault(); }, { passive: false });
+  addEventListener('touchend', e => {
+    const t = e.changedTouches[0], dy = t.clientY - ty, dx = t.clientX - tx;
+    if (Math.abs(dy) < 48 || Math.abs(dy) < Math.abs(dx) * 1.2) return;
+    if (dy < 0 && (edge & 1)) step(1); else if (dy > 0 && (edge & 2)) step(-1);
+  }, { passive: true });
+  addEventListener('keydown', e => {
+    if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { if (!room(pages[at], 1)) { e.preventDefault(); step(1); } }
+    else if (['ArrowUp', 'PageUp'].includes(e.key)) { if (!room(pages[at], -1)) { e.preventDefault(); step(-1); } }
+  });
+  nextBtn.addEventListener('click', () => step(1));
+  $$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(+a.dataset.go); }));
+
+  /* ---------- TV advert ---------- */
+  const adv = $('#adv'), adNe = $('#ad-ne'), adSub = $('#ad-sub'), snd = $('#snd');
+  const CAPS = [[0, 'छ्याजालो', 'Chajyalo. Welcome, from our family.'], [4, 'खाना तयार छ', 'Your plate is ready.'], [8, 'सबैलाई स्वागत छ', 'Everyone is welcome at our table.'], [12, 'शुद्ध थकाली खाना', 'Pure Thakali food, cooked by us.'], [14.2, 'एक्लै नआउनुहोस्', "Don't come alone. Hotel Dhaulagiri, Prithvi Chowk, Pokhara."]];
+  let capI = -1;
+  adv.addEventListener('timeupdate', () => {
+    let i = 0; CAPS.forEach((c, k) => { if (adv.currentTime >= c[0]) i = k; });
+    if (i !== capI) { capI = i; adNe.innerHTML = CAPS[i][1] + '<b>।</b>'; adSub.textContent = CAPS[i][2]; }
+  });
+  function tvRun(on) { if (on && !calm) { const p = adv.play(); if (p && p.catch) p.catch(() => {}); } else adv.pause(); }
+  snd.addEventListener('click', () => { adv.muted = !adv.muted; snd.setAttribute('aria-pressed', !adv.muted); snd.textContent = adv.muted ? 'Sound off' : 'Sound on'; if (adv.paused) { const p = adv.play(); if (p && p.catch) p.catch(() => {}); } });
+
+  /* ---------- 3D tilt on the shelf ---------- */
+  $$('.stand').forEach(s => {
+    s.addEventListener('pointermove', e => { const r = s.getBoundingClientRect(); s.style.transform = `rotateY(${((e.clientX - r.left) / r.width - .5) * 22}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 16}deg)`; });
+    s.addEventListener('pointerleave', () => { s.style.transform = ''; });
+  });
+
+  /* ---------- rooms and booking (bed counts per room and prices are samples) ---------- */
+  const TYPES = [
+    { id: 'single', name: 'Single', beds: 1, npr: 1500, img: 'room-1.jpg', rooms: [201, 202, 301, 302] },
+    { id: 'twin', name: 'Twin', beds: 2, npr: 2200, img: 'room-2.jpg', rooms: [203, 204, 205, 303, 304, 305, 401] },
+    { id: 'triple', name: 'Triple', beds: 3, npr: 3000, img: 'room-3.jpg', rooms: [206, 207, 306, 307] },
+    { id: 'group', name: 'Five-bed group room', beds: 5, npr: 5000, img: 'room-5.jpg', rooms: [208, 308] }
+  ];
+  const FLOORS = [['2nd floor', [201, 202, 203, 204, 205, 206, 207, 208]], ['3rd floor', [301, 302, 303, 304, 305, 306, 307, 308]], ['4th floor', [401]]];
+  const typeOf = n => TYPES.find(t => t.rooms.includes(n));
+  let saved = {}; try { saved = JSON.parse(store.get('hd-book') || '{}'); } catch (e) {}
+  let selType = saved.type || 'twin', selRoom = saved.room || null;
+  const typesEl = $('#types'), floorsEl = $('#floors'), f = { in: $('#in'), out: $('#out'), guests: $('#guests'), name: $('#name'), phone: $('#phone') };
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const today = new Date(), tmr = new Date(today.getTime() + 864e5), after = new Date(today.getTime() + 2 * 864e5);
+  f.in.min = iso(today); f.in.value = saved.in >= iso(today) ? saved.in : iso(tmr); f.out.value = saved.out > f.in.value ? saved.out : iso(after);
+  if (saved.guests) f.guests.value = saved.guests; if (saved.name) f.name.value = saved.name; if (saved.phone) f.phone.value = saved.phone;
+  function renderTypes() {
+    typesEl.innerHTML = TYPES.map(t => `<button class="type" type="button" data-t="${t.id}" aria-pressed="${t.id === selType}"><img src="${t.img}" alt="${t.name} room with ${t.beds} bed${t.beds > 1 ? 's' : ''}, pale blue walls and an attached bathroom." loading="lazy"><div><h3>${t.name}</h3><small>${t.beds} bed${t.beds > 1 ? 's' : ''} · sleeps ${t.beds} · ${t.rooms.length} rooms</small><span class="price">${money(t.npr)} <i>a night · sample</i></span></div></button>`).join('');
+  }
+  function renderFloors() {
+    floorsEl.innerHTML = FLOORS.map(([label, nums]) => `<div class="floor"><span>${label}</span><div>${nums.map(n => { const t = typeOf(n); return `<button class="rm" type="button" data-r="${n}" aria-pressed="${n === selRoom}" ${t.id === selType ? '' : 'disabled'} aria-label="Room ${n}, ${t.beds} bed${t.beds > 1 ? 's' : ''}">${n}<small>${t.beds} bed${t.beds > 1 ? 's' : ''}</small></button>`; }).join('')}</div></div>`).join('');
+    $('#pick-type').textContent = '· ' + TYPES.find(t => t.id === selType).name;
+  }
+  const nights = () => Math.round((new Date(f.out.value) - new Date(f.in.value)) / 864e5);
+  function summary() {
+    const t = TYPES.find(x => x.id === selType), n = nights(), ok = n > 0 && selRoom;
+    $('#sum-line').textContent = ok ? `Room ${selRoom} · ${t.name} · ${n} night${n > 1 ? 's' : ''} × ${money(t.npr)}` : (n > 0 ? 'Now pick a room' : 'Check out must be after check in');
+    $('#sum-total').textContent = ok ? money(t.npr * n) : '';
+    store.set('hd-book', JSON.stringify({ type: selType, room: selRoom, in: f.in.value, out: f.out.value, guests: f.guests.value, name: f.name.value, phone: f.phone.value }));
+    return ok ? { t, n } : null;
+  }
+  typesEl.addEventListener('click', e => { const b = e.target.closest('.type'); if (!b) return; selType = b.dataset.t; if (selRoom && typeOf(selRoom).id !== selType) selRoom = null; renderTypes(); renderFloors(); summary(); });
+  floorsEl.addEventListener('click', e => { const b = e.target.closest('.rm'); if (!b || b.disabled) return; selRoom = +b.dataset.r; renderFloors(); summary(); });
+  Object.values(f).forEach(i => i.addEventListener('input', () => { if (i === f.in && f.out.value <= f.in.value) f.out.value = iso(new Date(new Date(f.in.value).getTime() + 864e5)); summary(); }));
+  $('#book').addEventListener('submit', e => {
+    e.preventDefault(); const s = summary(), err = $('#err'), g = +f.guests.value;
+    err.textContent = !s ? 'Choose your dates and tap a room number first.' : g < 1 || g > s.t.beds ? `A ${s.t.name.toLowerCase()} sleeps up to ${s.t.beds}. Change the guests or pick a bigger room.` : !f.name.value.trim() || !f.phone.value.trim() ? 'Add your name and a phone number so the hotel can reply.' : '';
+    if (err.textContent) { $('#slip').hidden = true; return; }
+    const d = v => new Date(v).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    $('#slip-text').textContent = `Booking request for Hotel Dhaulagiri, Pokhara\nName: ${f.name.value.trim()}\nPhone: ${f.phone.value.trim()}\nRoom: ${selRoom} (${s.t.name}, ${s.t.beds} bed${s.t.beds > 1 ? 's' : ''})\nGuests: ${g}\nCheck in: ${d(f.in.value)}\nCheck out: ${d(f.out.value)} (${s.n} night${s.n > 1 ? 's' : ''})\nEstimated total: Rs ${(s.t.npr * s.n).toLocaleString('en')}${cur === 'NPR' ? '' : ' (about ' + money(s.t.npr * s.n) + ')'}`;
+    $('#slip').hidden = false; $('#copied').textContent = ''; $('#slip').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
+  });
+  $('#copy').addEventListener('click', () => { navigator.clipboard.writeText($('#slip-text').textContent).then(() => { $('#copied').textContent = 'Copied. Paste it into a message to the hotel.'; }).catch(() => { $('#copied').textContent = 'Could not copy. Select the text above and copy it.'; }); });
+
+  renderTypes(); renderFloors(); paintPrices(); summary(); mark();
+})();
+</script>
+</body>
+</html>

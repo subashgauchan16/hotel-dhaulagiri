@@ -1,0 +1,15 @@
+{
+  "name": "hotel-dhaulagiri",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "sync-assets": "node scripts/sync-assets.mjs",
+    "web": "npm run sync-assets && npm run dev -w web",
+    "dashboard": "npm run dev -w dashboard",
+    "mobile": "npm run start -w mobile",
+    "build": "npm run sync-assets && npm run build -w web && npm run build -w dashboard",
+    "typecheck": "npm run typecheck -ws --if-present",
+    "test": "npm run test -w @dhaulagiri/core"
+  }
+}
