@@ -33,3 +33,5 @@ export const MENU: MenuItem[] = [
     blurb: 'Nepali milk tea.', image: null, model: null, allergens: 'unconfirmed', accent: '#6b4a34' },
 ];
 export const itemBySlug = (slug: string) => MENU.find(m => m.slug === slug);
+/** The dish the hotel is known for, used as the lead picture. */
+export const SIGNATURE_SLUG = 'mutton-thali';

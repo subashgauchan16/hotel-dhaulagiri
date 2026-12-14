@@ -31,6 +31,12 @@ export default function Dining() {
       </Pressable>) : null}>
       <T v="nepali">खाना खानुभयो?</T>
       <T v="display">The menu</T>
+      <View style={st.ways}>
+        {([['Menu book', 'मेनु', '/menu-book'], ['Build your thali', 'आफ्नै थाली', '/build'], ['Book a table', 'टेबल', '/table']] as const).map(([label, ne, href]) => (
+          <Pressable key={href} accessibilityRole="button" accessibilityLabel={label} onPress={() => { tap(); router.push(href); }} style={st.way}>
+            <T v="nepali" style={{ fontSize: 12, lineHeight: 16, color: color.oxblood }}>{ne}</T><T v="title" style={{ color: color.charcoal, fontSize: 19, lineHeight: 21 }}>{label}</T><T style={{ color: color.oxblood, fontSize: 16 }}>→</T>
+          </Pressable>))}
+      </View>
       <TextInput value={q} onChangeText={setQ} placeholder="Search dishes" placeholderTextColor={color.stone} accessibilityLabel="Search dishes" style={st.search} returnKeyType="search" />
       <View style={st.chips}>
         {[{ id: 'all' as const, name: 'All' }, ...CATEGORIES].map(c => (
@@ -84,6 +90,8 @@ const st = StyleSheet.create({
   chipOn: { backgroundColor: color.ivory, borderColor: color.ivory },
   skeleton: { height: 92, borderRadius: radius.md, backgroundColor: color.oxblood, marginTop: space.md, opacity: 0.6 },
   item: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, marginTop: space.md, borderRadius: radius.lg, backgroundColor: color.oxblood, borderWidth: 1, borderColor: color.burgundy },
+  ways: { flexDirection: 'row', gap: space.sm, marginTop: space.md, marginBottom: space.md },
+  way: { flex: 1, backgroundColor: color.ivory, borderRadius: radius.lg, padding: space.md, gap: 2, minHeight: 96, justifyContent: 'space-between' },
   bar: { flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: color.rose, borderRadius: radius.pill, paddingVertical: 12, paddingHorizontal: space.lg, shadowColor: '#000', shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 8 },
   badge: { minWidth: 26, height: 26, borderRadius: 13, backgroundColor: color.oxblood, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
   badgeText: { color: color.ivory, fontFamily: fonts.labelBold, fontSize: 14, lineHeight: 16 },

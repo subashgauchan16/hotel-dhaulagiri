@@ -82,7 +82,7 @@ export function Journey() {
           <p className="np rise gold" lang="ne">{t('likeHome', 'ne')}</p>
           <h2 className="rise d2">Sit anywhere. Tonight you are family.</h2>
           <p className="rise d3">We are a Thakali family. Our food comes from Thak Khola, the valley below Dhaulagiri, and we cook it for you the way we cook it at home.</p>
-          <div className="row rise d4"><Link className="pill" href="/story">Read our story</Link></div>
+          <div className="row rise d4"><Link className="pill fill" href="/build">Build your thali</Link><Link className="pill" href="/table">Book a table</Link><Link className="pill" href="/story">Read our story</Link></div>
         </div>
       </section>
 

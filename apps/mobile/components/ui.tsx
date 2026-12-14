@@ -28,7 +28,7 @@ export function Stepper({ qty, onAdd, onRemove, label }: { qty: number; onAdd():
     Animated.spring(roll, { toValue: 0, useNativeDriver: true, ...motion.spring }).start();
   }
   if (qty === 0) return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`Add ${label} to basket`} onPress={onAdd} style={s.addBtn}><Text style={s.addPlus}>+</Text></Pressable>);
+    <Pressable accessibilityRole="button" accessibilityLabel={`Add ${label}`} onPress={onAdd} style={s.addBtn}><Text style={s.addPlus}>+</Text></Pressable>);
   return (
     <View style={s.stepper}>
       <Pressable accessibilityRole="button" accessibilityLabel={`Remove one ${label}`} onPress={() => { tap(); onRemove(); }} hitSlop={6} style={s.stepBtn}><Text style={s.stepSign}>−</Text></Pressable>
@@ -38,29 +38,29 @@ export function Stepper({ qty, onAdd, onRemove, label }: { qty: number; onAdd():
 }
 
 /** A button that springs slightly under the finger. */
-export function Pill({ label, onPress, kind = 'line', style }: { label: string; onPress(): void; kind?: 'line' | 'fill' | 'ivory'; style?: StyleProp<ViewStyle> }) {
+export function Pill({ label, onPress, kind = 'line', style }: { label: string; onPress(): void; kind?: 'line' | 'fill' | 'ivory' | 'solid' | 'dark'; style?: StyleProp<ViewStyle> }) {
   const scale = useRef(new Animated.Value(1)).current;
   const to = (v: number) => Animated.spring(scale, { toValue: v, useNativeDriver: true, ...motion.spring }).start();
   return (
     <Animated.View style={[{ transform: [{ scale }] }, style]}>
       <Pressable accessibilityRole="button" onPressIn={() => to(0.96)} onPressOut={() => to(1)} onPress={() => { tap(); onPress(); }}
-        style={[s.pill, kind === 'fill' && { backgroundColor: color.rose, borderColor: color.rose }, kind === 'ivory' && { backgroundColor: color.ivory, borderColor: color.ivory }]}>
-        <Text style={[s.pillText, kind !== 'line' && { color: color.charcoal }]}>{label}</Text>
+        style={[s.pill, kind === 'fill' && { backgroundColor: color.rose, borderColor: color.rose }, kind === 'ivory' && { backgroundColor: color.ivory, borderColor: color.ivory }, kind === 'solid' && { backgroundColor: color.oxblood, borderColor: color.oxblood }, kind === 'dark' && { borderColor: color.charcoal }]}>
+        <Text style={[s.pillText, (kind === 'fill' || kind === 'ivory' || kind === 'dark') && { color: color.charcoal }]}>{label}</Text>
       </Pressable>
     </Animated.View>
   );
 }
 
-export function Price({ npr, status = 'confirmed', size = 24 }: { npr: number; status?: Provenance; size?: number }) {
+export function Price({ npr, status = 'confirmed', size = 24, style }: { npr: number; status?: Provenance; size?: number; style?: StyleProp<TextStyle> }) {
   const { money } = useApp();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-      <Text style={[s.price, { fontSize: size }]}>{money(npr)}</Text>
+      <Text style={[s.price, { fontSize: size }, style]}>{money(npr)}</Text>
       {status === 'sample' && <Tag label="Sample price" />}
     </View>
   );
 }
-export function Tag({ label }: { label: string }) { return <View style={s.tag}><Text style={s.tagText}>{label}</Text></View>; }
+export function Tag({ label, children, dark }: { label?: string; children?: React.ReactNode; dark?: boolean }) { return <View style={[s.tag, dark && { borderColor: color.earth }]}><Text style={[s.tagText, dark && { color: color.earth }]}>{label ?? children}</Text></View>; }
 
 /** A Dhaka-textile band built from plain views: a row of small diamonds. Divider use only. */
 export function DhakaStrip({ tint = color.gold }: { tint?: string }) {

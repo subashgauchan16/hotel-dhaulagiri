@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatMoney, nightsBetween, quote, validateBooking, tierFor, nextTier, services, MENU, ALL_ROOMS, roomTypeOf } from './index.ts';
+import { formatMoney, nightsBetween, quote, validateBooking, tierFor, nextTier, services, MENU, ALL_ROOMS, roomTypeOf, thaliTotal, thaliNote, THALI_EXTRAS, validateTable, tablesFor, tableMessage } from './index.ts';
 
 test('money formats NPR whole and GBP to pence', () => {
   assert.equal(formatMoney(300), 'Rs 300');
@@ -39,4 +39,21 @@ test('mocks never fake payments, orders or sign-in', async () => {
     assert.ok(!r.ok && r.code === 'not_connected');
   const req = await services.rooms.request({ roomType: 'twin', room: 203, checkIn: '2026-12-24', checkOut: '2026-12-26', guests: 2, name: 'Test Guest', phone: '9800000000' });
   assert.ok(req.ok && req.data.status === 'requested');
+});
+test('a built thali adds extras to the confirmed base price, capped per extra', () => {
+  assert.equal(thaliTotal('veg-thali', {}), 300);
+  assert.equal(thaliTotal('mutton-thali', { ghee: 1, papad: 99 }), 550 + 40 + 20 * 3);
+  assert.equal(thaliTotal('chicken-thali', { dahi: 1 }, 2), (450 + 40) * 2);
+  assert.equal(thaliTotal('nope', { ghee: 1 }), 0);
+  assert.ok(THALI_EXTRAS.every(e => e.priceStatus === 'sample'));
+  assert.match(thaliNote('veg-thali', { gundruk: 2 }), /Gundruk x2[^\n]*sample price\)\nEstimated total: Rs 380/);
+});
+test('table requests need a table big enough, a name and a phone', () => {
+  const ok = { date: '2026-12-24', time: '19:00', guests: 4, tableId: 'T3', name: 'Test Guest', phone: '9800000000' };
+  assert.deepEqual(validateTable(ok, '2026-12-14'), []);
+  assert.ok(validateTable({ ...ok, guests: 6 }).some(m => /seats up to 4/.test(m)));
+  assert.ok(validateTable({ ...ok, date: '2026-12-01' }, '2026-12-14').includes('That date has passed'));
+  assert.ok(validateTable({ ...ok, name: '' }).length > 0);
+  assert.ok(tablesFor(8).every(t => t.seats >= 8) && tablesFor(8).length === 1);
+  assert.match(tableMessage({ ...ok, tableId: 'C1' }), /cabin beside reception/);
 });

@@ -10,3 +10,5 @@ export * from './data/membership.ts';
 export * from './data/demo.ts';
 export * from './advert.ts';
 export * from './data/story.ts';
+export * from './data/builder.ts';
+export * from './data/tables.ts';

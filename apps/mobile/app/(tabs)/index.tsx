@@ -1,8 +1,9 @@
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
-import { DEMO_MEMBER, GREETING, MENU, STORY_GUIDES, TIERS, nextTier, t } from '@dhaulagiri/core';
+import { DEMO_MEMBER, GREETING, MENU, SIGNATURE_SLUG, STORY_GUIDES, TIERS, nextTier, t } from '@dhaulagiri/core';
 import { DemoNote, DhakaStrip, Pill, Price, Screen, Section, T } from '@/components/ui';
 import { FamilyFilm } from '@/components/FamilyFilm';
+import { Marquee } from '@/components/Marquee';
 import { media } from '@/lib/media';
 import { useApp } from '@/lib/state';
 import { color, radius, space } from '@/lib/theme';
@@ -12,23 +13,33 @@ export default function Home() {
   if (!introSeen) return <Redirect href="/onboarding" />;
   const m = DEMO_MEMBER, tier = TIERS.find(x => x.id === m.tier)!, nt = nextTier(m.visits);
   const featured = MENU.filter(i => i.category === 'thali');
+  const sig = MENU.find(i => i.slug === SIGNATURE_SLUG)!;
   return (
     <Screen>
       <T v="nepali">{GREETING.devanagari} · {t('welcome', 'ne')}</T>
       <T v="display">{GREETING.latin}, {m.name.split(' ')[0]}.</T>
       <T v="dim" style={{ marginTop: 4 }}>{lang === 'ne' ? t('eaten', 'ne') : 'Have you eaten? Come in, you are home.'}</T>
 
-      <Pressable accessibilityRole="button" accessibilityLabel="Step inside: see the menu" onPress={() => router.push('/dining')} style={st.hero}>
-        <Image source={media('street.jpg')} style={st.heroImg} resizeMode="cover" accessibilityIgnoresInvertColors />
-        <View style={st.heroShade} />
-        <View style={st.heroCopy}><T v="label" style={{ color: color.gold }}>Tonight at Prithvi Chowk</T><T v="title" style={{ fontSize: 30, lineHeight: 32 }}>The door is open and the dal is on.</T></View>
+      <Pressable accessibilityRole="button" accessibilityLabel={`${sig.name}, what we are known for. See the menu`} onPress={() => router.push('/dining')} style={st.hero}>
+        <Image source={media(sig.image)} style={st.heroImg} resizeMode="cover" accessibilityIgnoresInvertColors />
+        <View style={st.heroTag}><T v="label" style={{ color: '#8a3a28', fontSize: 9 }}>What we are known for</T><T v="title" style={{ color: color.charcoal, fontSize: 22, lineHeight: 24 }}>{sig.name}</T><Price npr={sig.priceNpr} size={19} style={{ color: color.charcoal }} /></View>
       </Pressable>
 
       <View style={st.quick}>
-        <Pill kind="fill" label="Menu" onPress={() => router.push('/dining')} style={{ flex: 1 }} />
-        <Pill label="Book a room" onPress={() => router.push('/stay')} style={{ flex: 1 }} />
+        <Pill kind="fill" label="Build your thali" onPress={() => router.push('/build')} style={{ flex: 1 }} />
+        <Pill label="Book a table" onPress={() => router.push('/table')} style={{ flex: 1 }} />
+      </View>
+      <View style={[st.quick, { marginTop: space.sm }]}>
+        <Pill label="Menu book" onPress={() => router.push('/menu-book')} style={{ flex: 1 }} />
+        <Pill label="Rooms" onPress={() => router.push('/stay')} style={{ flex: 1 }} />
         <Pill label="My card" onPress={() => router.push('/rewards')} style={{ flex: 1 }} />
       </View>
+
+      <Marquee items={[{ text: 'Pure Thakali' }, { text: 'शुद्ध थकाली खाना', ne: true }, { text: 'Cooked by our family' }, { text: 'आफ्नै घर जस्तो', ne: true }, { text: 'Prithvi Chowk, Pokhara' }]} />
+
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -space.lg, marginTop: space.lg }} contentContainerStyle={{ gap: space.md, paddingHorizontal: space.lg }}>
+        {(['street.jpg', 'thali-chicken.jpg', 'cabin-friends.jpg', 'thali-veg.jpg', 'chilli.jpg'] as const).map((g, i) => <Image key={g} source={media(g)} style={[st.shot, i % 2 === 1 && { marginTop: 22 }]} resizeMode="cover" accessibilityIgnoresInvertColors />)}
+      </ScrollView>
 
       <Pressable accessibilityRole="button" accessibilityLabel="Our story: where Thakali food comes from" onPress={() => router.push('/story')} style={st.story}>
         <Image source={media('story-1.jpg')} style={st.storyImg} resizeMode="cover" accessibilityIgnoresInvertColors />
@@ -83,6 +94,8 @@ const st = StyleSheet.create({
   heroImg: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%' },
   heroShade: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(23,6,8,0.38)' },
   heroCopy: { padding: space.lg, gap: 6 },
+  heroTag: { position: 'absolute', left: space.md, bottom: space.md, backgroundColor: color.ivory, borderRadius: radius.lg, paddingVertical: 10, paddingHorizontal: 14, gap: 2 },
+  shot: { width: 150, height: 196, borderRadius: radius.lg },
   story: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginTop: space.lg, backgroundColor: color.ivory, borderRadius: radius.lg, padding: space.md },
   storyImg: { width: 104, height: 78, borderRadius: radius.md },
   quick: { flexDirection: 'row', gap: space.sm, marginTop: space.lg },

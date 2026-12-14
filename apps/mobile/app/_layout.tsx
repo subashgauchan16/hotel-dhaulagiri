@@ -24,6 +24,9 @@ export default function RootLayout() {
         <Stack.Screen name="onboarding" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="dish/[slug]" options={{ presentation: 'modal' }} />
         <Stack.Screen name="story" />
+        <Stack.Screen name="menu-book" />
+        <Stack.Screen name="build" />
+        <Stack.Screen name="table" />
       </Stack>
     </AppProvider>
   );
