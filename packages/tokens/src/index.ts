@@ -86,16 +86,23 @@ const uri = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}
  * striped borders. It is an original pattern in the manner of Himalayan weaving, not a copy of a
  * particular textile, flag or sacred symbol. `vertical` gives the same weave turned for card edges.
  */
+/** The band's repeating tile, 40 by 28 units, as shapes. Shared by the web (CSS image) and the app (drawn with SVG). */
+export const HERITAGE_TILE: { w: number; h: number; shapes: { d: string; fill: 'crimson' | 'forest' | 'ivory' | 'charcoal' }[] } = {
+  w: 40, h: 28,
+  shapes: [
+    { d: 'M0 0h40v28H0z', fill: 'crimson' },
+    { d: 'M0 0h40v2H0z M0 26h40v2H0z', fill: 'charcoal' }, { d: 'M0 2h40v1.6H0z M0 24.4h40v1.6H0z', fill: 'ivory' }, { d: 'M0 3.6h40v2H0z M0 22.4h40v2H0z', fill: 'forest' },
+    { d: 'M20 7 L30 14 L20 21 L10 14 Z', fill: 'ivory' }, { d: 'M20 9.8 L26 14 L20 18.2 L14 14 Z', fill: 'forest' }, { d: 'M20 12.2 L22.6 14 L20 15.8 L17.4 14 Z', fill: 'ivory' },
+    { d: 'M0 9.5 L6.5 14 L0 18.5 Z M40 9.5 L33.5 14 L40 18.5 Z', fill: 'charcoal' }, { d: 'M0 12 L2.9 14 L0 16 Z M40 12 L37.1 14 L40 16 Z', fill: 'ivory' },
+    { d: 'M9 7.2h2v2H9z M29 7.2h2v2h-2z M9 18.8h2v2H9z M29 18.8h2v2h-2z', fill: 'ivory' },
+  ],
+};
 export function heritageBand(vertical = false): string {
-  const { crimson: r, forest: g, ivory: w, charcoal: k } = heritage;
-  const body = `<rect width="40" height="28" fill="${r}"/>`
-    + `<path d="M0 0h40v2H0z M0 26h40v2H0z" fill="${k}"/><path d="M0 2h40v1.6H0z M0 24.4h40v1.6H0z" fill="${w}"/><path d="M0 3.6h40v2H0z M0 22.4h40v2H0z" fill="${g}"/>`
-    + `<path d="M20 7 L30 14 L20 21 L10 14 Z" fill="${w}"/><path d="M20 9.8 L26 14 L20 18.2 L14 14 Z" fill="${g}"/><path d="M20 12.2 L22.6 14 L20 15.8 L17.4 14 Z" fill="${w}"/>`
-    + `<path d="M0 9.5 L6.5 14 L0 18.5 Z M40 9.5 L33.5 14 L40 18.5 Z" fill="${k}"/><path d="M0 12 L2.9 14 L0 16 Z M40 12 L37.1 14 L40 16 Z" fill="${w}"/>`
-    + `<path d="M9 7.2h2v2H9z M29 7.2h2v2h-2z M9 18.8h2v2H9z M29 18.8h2v2h-2z" fill="${w}"/>`;
+  const { w, h, shapes } = HERITAGE_TILE;
+  const body = shapes.map(sh => `<path d="${sh.d}" fill="${heritage[sh.fill]}"/>`).join('');
   return uri(vertical
-    ? `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="40" viewBox="0 0 28 40"><g transform="matrix(0 1 1 0 0 0)">${body}</g></svg>`
-    : `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="28" viewBox="0 0 40 28">${body}</svg>`);
+    ? `<svg xmlns="http://www.w3.org/2000/svg" width="${h}" height="${w}" viewBox="0 0 ${h} ${w}"><g transform="matrix(0 1 1 0 0 0)">${body}</g></svg>`
+    : `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`);
 }
 /** Fine paper grain, tiled. */
 export const paperGrain = uri(`<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter><rect width="220" height="220" filter="url(#n)" opacity=".5"/></svg>`);
