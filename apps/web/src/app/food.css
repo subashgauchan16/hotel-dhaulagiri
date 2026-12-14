@@ -190,3 +190,12 @@
 @media (min-width: 760px) { .deals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deals-how { grid-template-columns: 1fr auto; } }
 @media (min-width: 1080px) { .deals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .hm-deals { padding: 0; } .hm-deals .deals { padding-top: var(--s7); }
+
+/* the crossed-out true total, the deal price, and the saving as a percentage */
+.deal-art { position: relative; }
+.deal-off { position: absolute; left: 12px; top: 12px; z-index: 1; padding: 7px 11px; border-radius: 4px; background: var(--h-crimson); color: var(--h-white); font: 600 15px/1 var(--hf-ui); letter-spacing: .02em; box-shadow: 0 6px 12px -6px rgba(0,0,0,.6); }
+.deal-price { flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.deal-price s { font: 500 20px/1 var(--hf-display); color: var(--h-mute); text-decoration-thickness: 2px; text-decoration-color: var(--h-crimson); font-variant-numeric: tabular-nums; }
+.deal-pct { align-self: center; padding: 5px 9px; border-radius: 4px; background: color-mix(in srgb, var(--h-forest) 12%, transparent); color: var(--h-forest); font: 600 13px/1 var(--hf-ui); }
+.deal-sum .tag { margin-left: 8px; }
+.deal-hours { font-size: 14px; color: var(--h-ink); } .deal-hours b { font-weight: 600; color: var(--h-crimson); }

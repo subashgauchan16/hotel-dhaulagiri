@@ -9,10 +9,10 @@ All three are **proposals worked out from the menu prices**, not decisions. The 
 
 | Deal | What is in it | Bought separately | Deal price | Saving |
 |---|---|---|---|---|
-| Thali and a cold drink | Chicken thali + cola, Fanta or Sprite | Rs 530 | Rs 499 | Rs 31 (6%) |
-| | Mutton thali + cold drink | Rs 630 | Rs 599 | Rs 31 (5%) |
+| Thali and a cold drink (10 am to 2 pm) | Chicken thali + cola, Fanta or Sprite | Rs 530 | Rs 499 | Rs 31 (5%) |
+| | Mutton thali + cold drink | Rs 630 | Rs 599 | Rs 31 (4%) |
 | | Veg thali + cold drink | Rs 380 | Rs 349 | Rs 31 (8%) |
-| Momo and a cold drink | Chicken momo + cold drink | Rs 200 | Rs 179 | Rs 21 (11%) |
+| Momo and a cold drink | Chicken momo + cold drink | Rs 200 | Rs 179 | Rs 21 (10%) |
 | | Veg momo + cold drink | Rs 190 | Rs 169 | Rs 21 (11%) |
 | Plates to share, for two | Fried chicken + french fries + two cold drinks | Rs 730 | Rs 649 | Rs 81 (11%) |
 
@@ -28,10 +28,12 @@ not left to whoever edits a page.
 
 1. **The comparison price is always real.** "Bought separately" is added up from the current menu prices each
    time the page is shown. Nobody types it in, so it cannot be inflated to make a saving look bigger.
-2. **The saving is shown in rupees**, next to the deal price, for exactly what the guest picked.
+2. **The true total is crossed out beside the deal price**, with the saving as a percentage (rounded down, never up)
+   and in rupees, for exactly what the guest picked.
 3. **Only confirmed prices.** A deal cannot include an item whose price is still marked as a sample. That is why
    chiya and the beers are not in any deal yet.
-4. **Nothing hurries the guest.** No countdown, no "only 3 left", no deadline. Add an end date only if it is real.
+4. **Nothing hurries the guest.** No countdown, no "only 3 left". Hours appear only where the owner set them: the
+   thali deal runs 10 am to 2 pm, hotel time, and the card says whether it is on at that moment.
 5. **How to get it is stated**: tell the staff the name of the deal. There is no hidden condition.
 6. **Unagreed deals say so.** A proposed deal is labelled wherever it appears.
 7. **Alcohol is left out** of the proposed deals. That is a choice for the owner, not a rule.
@@ -43,7 +45,7 @@ A test checks that every deal is cheaper than its parts and uses only confirmed 
 - **Is the menu price the whole price?** In the UK the price shown must already include every mandatory charge.
   If VAT or a service charge is added to the bill at the hotel, the site should either show all-in prices or say
   so beside every price. This has to come from the owner.
-- When each deal applies (all day, lunch only, eat-in only).
+- Whether the 10 am to 2 pm hours also apply to the momo and sharing deals (today only the thali deal has them).
 - Whether the deals count as a visit for the membership card.
 - Allergen information: still "ask our staff" everywhere.
 

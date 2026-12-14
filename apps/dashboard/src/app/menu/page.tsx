@@ -13,7 +13,7 @@ export default function Menu() {
         <tbody>{OFFERS.flatMap(o => { const d = offerDefaults(o); const vary = o.choices.findIndex(c => c.options.length > 1);
           return (vary < 0 ? [d] : o.choices[vary]!.options.map(s => d.map((x, k) => (k === vary ? s : x)))).map(picks => { const q = offerQuote(o, picks); if (!q) return null; return (
             <tr key={o.id + picks.join()}><td>{o.name}</td><td>{picks.map(s => MENU.find(m => m.slug === s)?.name).join(' + ')}</td>
-              <td className="r">{rs(q.regularNpr)}</td><td className="r">{rs(q.dealNpr)}</td><td className="r">{rs(q.savingNpr)}</td><td className="r">{Math.round((q.savingNpr / q.regularNpr) * 100)}%</td>
+              <td className="r">{rs(q.regularNpr)}</td><td className="r">{rs(q.dealNpr)}</td><td className="r">{rs(q.savingNpr)}</td><td className="r">{q.percentOff}%</td>
               <td><Status tone={o.status === 'confirmed' ? 'good' : 'warn'}>{o.status === 'confirmed' ? 'agreed' : 'proposed'}</Status></td></tr>); }); })}</tbody>
       </table></section>
       {CATEGORIES.map(c => (

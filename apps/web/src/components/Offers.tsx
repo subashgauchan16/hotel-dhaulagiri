@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
-import { MENU, OFFERS, offerDefaults, offerQuote, type Offer } from '@dhaulagiri/core';
+import { useEffect, useState } from 'react';
+import { MENU, OFFERS, clock, offerDefaults, offerOpen, offerQuote, type Offer } from '@dhaulagiri/core';
 import { iso, isoKey } from '@/lib/pic';
 import { useCurrency } from './Providers';
 import '../app/food.css';
@@ -17,6 +17,9 @@ const short = (slug: string) => item(slug).name.replace(' Thakali Thali', '').re
 function DealCard({ offer }: { offer: Offer }) {
   const { money } = useCurrency();
   const [picks, setPicks] = useState(() => offerDefaults(offer));
+  /** Known only in the browser, so the page is the same for everyone until it has loaded. */
+  const [open, setOpen] = useState<boolean | null>(null);
+  useEffect(() => { if (!offer.hours) return; const tick = () => setOpen(offerOpen(offer)); tick(); const t = setInterval(tick, 60000); return () => clearInterval(t); }, [offer]);
   const q = offerQuote(offer, picks);
   if (!q) return null;
   const seen = new Set<string>();
@@ -24,6 +27,7 @@ function DealCard({ offer }: { offer: Offer }) {
   return (
     <article className="deal" aria-labelledby={`deal-${offer.id}`}>
       <div className="deal-art" aria-hidden="true">
+        <span className="deal-off">{q.percentOff}% off</span>
         {art.map(s => { const p = iso(s, '200px'); return p ? <img key={isoKey(s)} className={p.width < p.height * 0.9 ? 'tall' : undefined} {...p} alt="" loading="lazy" fetchPriority="low" decoding="async" /> : null; })}
       </div>
       <div className="deal-body">
@@ -35,8 +39,13 @@ function DealCard({ offer }: { offer: Offer }) {
             <span>{c.label}</span>
             <span className="deal-opts">{c.options.map(s => <button key={s} type="button" aria-pressed={picks[ci] === s} onClick={() => setPicks(v => v.map((x, k) => (k === ci ? s : x)))}>{short(s)}</button>)}</span>
           </div>))}
-        <p className="deal-price" aria-live="polite"><strong>{money(q.dealNpr)}</strong>{offer.status === 'sample' && <span className="tag" title="Not yet agreed by the hotel">Proposed offer</span>}</p>
-        <p className="deal-sum">Bought separately {money(q.regularNpr)}. <b>You save {money(q.savingNpr)}.</b></p>
+        {offer.hours && <p className="deal-hours"><b>{clock(offer.hours.from)} to {clock(offer.hours.to)}</b> only{open === null ? '' : open ? ' · on now at the hotel' : ' · not on at the moment'}</p>}
+        <p className="deal-price" aria-live="polite">
+          <s><span className="sr">Bought separately </span>{money(q.regularNpr)}</s>
+          <strong><span className="sr">Deal price </span>{money(q.dealNpr)}</strong>
+          <span className="deal-pct">Save {q.percentOff}%</span>
+        </p>
+        <p className="deal-sum">That is {money(q.savingNpr)} less than buying them separately.{offer.status === 'sample' && <span className="tag" title="Not yet agreed by the hotel">Proposed offer</span>}</p>
       </div>
     </article>
   );
@@ -53,7 +62,7 @@ export function Offers({ as: H = 'h2' }: { as?: 'h2' | 'h3' }) {
       </header>
       <div className="deals-grid">{OFFERS.map(o => <DealCard key={o.id} offer={o} />)}</div>
       <div className="deals-how">
-        <p><b>How it works.</b> Tell our staff the name of the deal when you order. &ldquo;Bought separately&rdquo; is added up from today&rsquo;s menu prices, so the saving is always the real one.
+        <p><b>How it works.</b> Tell our staff the name of the deal when you order. The crossed-out price is what the same things cost bought separately today, added up from the menu, so the saving is always the real one. Times are hotel time in Nepal.
           {OFFERS.some(o => o.status === 'sample') && <> Deals marked &ldquo;proposed&rdquo; are not on sale yet: the hotel has still to agree them.</>}</p>
         <Link className="pill" href="/table">Book a table</Link>
       </div>

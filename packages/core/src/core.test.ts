@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { OFFERS, offerQuote, offerFrom, offerDefaults, formatMoney, nightsBetween, quote, validateBooking, tierFor, nextTier, services, MENU, ALL_ROOMS, roomTypeOf, thaliTotal, thaliNote, THALI_EXTRAS, validateTable, tablesFor, tableMessage, REWARDS, DEMO_MEMBER, rewardState, journeyFraction, journeyMessage, withVisits } from './index.ts';
+import { offerOpen, clock, OFFERS, offerQuote, offerFrom, offerDefaults, formatMoney, nightsBetween, quote, validateBooking, tierFor, nextTier, services, MENU, ALL_ROOMS, roomTypeOf, thaliTotal, thaliNote, THALI_EXTRAS, validateTable, tablesFor, tableMessage, REWARDS, DEMO_MEMBER, rewardState, journeyFraction, journeyMessage, withVisits } from './index.ts';
 
 test('money formats NPR whole and GBP to pence', () => {
   assert.equal(formatMoney(300), 'Rs 300');
@@ -80,9 +80,9 @@ test('the prices the owner gave on 14 December are on the menu', () => {
 });
 test('a meal deal is the true total of its items minus its saving, and never invents a higher price', () => {
   const by = (id: string) => OFFERS.find(o => o.id === id)!;
-  assert.deepEqual(offerQuote(by('thali-drink'), ['chicken-thali', 'cola']), { regularNpr: 530, dealNpr: 499, savingNpr: 31 });
-  assert.deepEqual(offerQuote(by('momo-drink'), ['veg-momo', 'sprite']), { regularNpr: 190, dealNpr: 169, savingNpr: 21 });
-  assert.deepEqual(offerQuote(by('share-two'), ['fried-chicken', 'french-fries', 'cola', 'fanta']), { regularNpr: 730, dealNpr: 649, savingNpr: 81 });
+  assert.deepEqual(offerQuote(by('thali-drink'), ['chicken-thali', 'cola']), { regularNpr: 530, dealNpr: 499, savingNpr: 31, percentOff: 5 });
+  assert.deepEqual(offerQuote(by('momo-drink'), ['veg-momo', 'sprite']), { regularNpr: 190, dealNpr: 169, savingNpr: 21, percentOff: 11 });
+  assert.deepEqual(offerQuote(by('share-two'), ['fried-chicken', 'french-fries', 'cola', 'fanta']), { regularNpr: 730, dealNpr: 649, savingNpr: 81, percentOff: 11 });
   assert.equal(offerFrom(by('thali-drink')), 349);
   assert.equal(offerQuote(by('thali-drink'), ['chicken-thali', 'gorkha-strong']), null);
   assert.equal(offerQuote(by('thali-drink'), ['chicken-thali']), null);
@@ -91,4 +91,14 @@ test('a meal deal is the true total of its items minus its saving, and never inv
     assert.ok(q && q.dealNpr < q.regularNpr && q.dealNpr > 0 && q.regularNpr - q.dealNpr === q.savingNpr, o.id);
     for (const c of o.choices) for (const s of c.options) assert.equal(MENU.find(m => m.slug === s)?.priceStatus, 'confirmed', s);
   }
+});
+
+test('the thali deal runs 10 am to 2 pm by the clock in Nepal; the others have no hours', () => {
+  const thali = OFFERS.find(o => o.id === 'thali-drink')!;
+  assert.deepEqual(thali.hours, { from: '10:00', to: '14:00' });
+  assert.equal(clock('10:00') + ' to ' + clock('14:00'), '10 am to 2 pm');
+  assert.equal(offerOpen(thali, new Date('2026-12-15T04:15:00Z')), true);   // 10:00 in Nepal (UTC+5:45)
+  assert.equal(offerOpen(thali, new Date('2026-12-15T04:14:00Z')), false);  // 09:59
+  assert.equal(offerOpen(thali, new Date('2026-12-15T08:15:00Z')), false);  // 14:00
+  assert.ok(OFFERS.filter(o => o.id !== 'thali-drink').every(o => !o.hours && offerOpen(o)));
 });
