@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatMoney, nightsBetween, quote, validateBooking, tierFor, nextTier, services, MENU, ALL_ROOMS, roomTypeOf, thaliTotal, thaliNote, THALI_EXTRAS, validateTable, tablesFor, tableMessage } from './index.ts';
+import { formatMoney, nightsBetween, quote, validateBooking, tierFor, nextTier, services, MENU, ALL_ROOMS, roomTypeOf, thaliTotal, thaliNote, THALI_EXTRAS, validateTable, tablesFor, tableMessage, REWARDS, DEMO_MEMBER, rewardState, journeyFraction, journeyMessage, withVisits } from './index.ts';
 
 test('money formats NPR whole and GBP to pence', () => {
   assert.equal(formatMoney(300), 'Rs 300');
@@ -56,4 +56,17 @@ test('table requests need a table big enough, a name and a phone', () => {
   assert.ok(validateTable({ ...ok, name: '' }).length > 0);
   assert.ok(tablesFor(8).every(t => t.seats >= 8) && tablesFor(8).length === 1);
   assert.match(tableMessage({ ...ok, tableId: 'C1' }), /cabin beside reception/);
+});
+test('rewards are redeemed, available or locked by stamps, and the journey follows visits', () => {
+  const r = (id: string) => REWARDS.find(x => x.id === id)!;
+  assert.deepEqual(rewardState(r('tea'), DEMO_MEMBER), { state: 'redeemed' });
+  assert.deepEqual(rewardState(r('late'), DEMO_MEMBER), { state: 'available' });
+  assert.deepEqual(rewardState(r('thali'), DEMO_MEMBER), { state: 'locked', remaining: 3 });
+  assert.deepEqual(rewardState(r('tea'), { stamps: 2 }), { state: 'locked', remaining: 1 });
+  assert.deepEqual([0, 5, 10, 15, 40].map(journeyFraction), [0, 0.5, 0.75, 1, 1]);
+  const later = withVisits(DEMO_MEMBER, 15);
+  assert.deepEqual([later.visits, later.stamps, later.tier], [15, 15, 'pariwar']);
+  assert.equal(withVisits(DEMO_MEMBER, 2).tier, 'pahuna');
+  assert.match(journeyMessage(7), /8 more visits and you are Pariwar/);
+  assert.match(journeyMessage(15), /You are family/);
 });

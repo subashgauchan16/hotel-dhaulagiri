@@ -57,9 +57,17 @@ export interface Order {
 
 export type TierId = 'pahuna' | 'saathi' | 'pariwar';
 export interface Tier { id: TierId; name: string; nameNe: string; meaning: string; fromVisits: number }
-export interface Reward { id: string; title: string; detail: string; stamps: number }
+export interface Reward {
+  id: string; title: string; detail: string;
+  /** Stamps needed. A stamp is earned on each visit, so this is shown to guests as visits. */
+  stamps: number;
+  /** Picture in assets/media and its description. */
+  image?: string; imageAlt?: string;
+}
 export interface Member {
   id: string; name: string; since: string; visits: number; stamps: number; tier: TierId;
+  /** Ids of rewards this member has already used. */
+  redeemed?: string[];
   history: { date: string; kind: 'dining' | 'stay'; note: string }[];
 }
 
