@@ -12,6 +12,11 @@ Not deployed to production. `main` is untouched.
   levels: the main band (under the header, above the footer, on the welcome hero), a narrow trim (forms,
   menu book, cards), and a single diamond motif (dividers, loader, favicon). Never stretched: it repeats at
   its own proportions.
+- **Three thin trims and a motif** cut from the same reference sheet (`scripts/cut-dhaka.py`): one for cards and
+  forms, one for menu accents, one for small dividers. The header accent now uses the primary band.
+- **Thakali flag** as its own `ThakaliFlag` component (four equal bands: red, green, white, black; 16:9), kept
+  apart from the Dhaka cloth: a presentation on Our story, a small flag beside the brand in the footer, the phone
+  menu and the membership card, on the welcome page's story section, and a fine four-colour rule closing the footer.
 - **Header and footer** shared by every page. Phone menu is a drawer that closes with Escape and returns focus.
 - **New welcome page** at `/` with seven sections: hero, the thali table, what we are known for, stay,
   our story with the family advert (English captions added), membership, find us.
@@ -70,8 +75,8 @@ largest remaining cost. Not measured: real phones, the deployed site.
 
 1. Approve this design for the live site, or list changes.
 2. Is the welcome page the right front door, with the film one tap away? Or should the film stay first?
-3. A photograph of a real Dhaka strip, or approval to keep the provisional band for now.
-4. A photograph of the Thakali flag (none was found that could be trusted, so none is shown).
-5. Real prices, rewards, table layout, opening hours and the three phone numbers.
+3. A photograph of a real Dhaka strip from Nepal, to replace the approved prototype band when ready.
+4. Whether the family wants the meaning of the flag's colours told on Our story, and in what words.
+5. Real prices (owner is confirming with family), rewards, opening hours and the three phone numbers. The owner will supply a hand-designed table layout; the sample plan stays until then.
 6. Whether to carry the new palette and cloth band into the phone app.
 7. Whether to build sign-in and picture storage next, so the dashboard can upload photos.

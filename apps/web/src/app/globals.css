@@ -1,8 +1,8 @@
 /* Hotel Dhaulagiri website: the heritage design system.
    Colours, fonts, shadows and timings come from @dhaulagiri/tokens as --h-* and --hf-* variables (see layout.tsx).
    The woven Dhaka band is photographic fabric in three levels: .dhaka (primary), .dhaka.trim (secondary), .motif (signature). */
-:root { --gut: clamp(20px, 5vw, 72px); --navh: 66px; --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px; color-scheme: light; }
-@media (min-width: 960px) { :root { --navh: 86px; } }
+:root { --gut: clamp(20px, 5vw, 72px); --navh: 70px; --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px; color-scheme: light; }
+@media (min-width: 960px) { :root { --navh: 92px; } }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--navh) + 16px); }
 html, body { margin: 0; }
@@ -46,7 +46,9 @@ h1, h2, h3 { font-family: var(--hf-display); font-weight: 500; letter-spacing: -
 
 /* ---- the Dhaka weave: real fabric, repeated at its own proportions, never stretched ---- */
 .dhaka { height: var(--bh, 40px); background: var(--h-wovenBlack) url(/media/dhaka-band.webp) repeat-x center / auto 100%; box-shadow: 0 1px 0 rgba(23,23,20,.35), 0 8px 12px -8px rgba(23,23,20,.5); }
-.dhaka.trim, .band { --bh: 10px; height: var(--bh); background: var(--h-crimsonDeep) url(/media/dhaka-trim.webp) repeat-x center / auto 100%; box-shadow: 0 4px 8px -5px rgba(23,23,20,.45); }
+.dhaka.trim, .band { --bh: 12px; height: var(--bh); background: var(--h-wovenBlack) url(/media/dhaka-trim.webp) repeat-x center / auto 100%; box-shadow: 0 4px 8px -5px rgba(23,23,20,.45); }
+.dhaka.trim.b { background-image: url(/media/dhaka-trim-b.webp); } .dhaka.trim.c { background-image: url(/media/dhaka-trim-c.webp); }
+.dhaka.trim.v { width: var(--bh, 12px); height: auto; background: var(--h-wovenBlack) url(/media/dhaka-trim-v.webp) repeat-y center / 100% auto; }
 .dhaka.v { width: var(--bh, 40px); height: auto; background: var(--h-wovenBlack) url(/media/dhaka-band-v.webp) repeat-y center / 100% auto; }
 .band { margin: clamp(22px, 4vh, 40px) 0; }
 .motif { display: inline-block; flex: none; width: var(--ms, 22px); aspect-ratio: 1; background: url(/media/dhaka-motif.webp) center / contain no-repeat; }
@@ -60,8 +62,8 @@ h1, h2, h3 { font-family: var(--hf-display); font-weight: 500; letter-spacing: -
 /* ---- header ---- */
 .hd { position: fixed; inset: 0 0 auto 0; z-index: 60; background: color-mix(in srgb, var(--h-ivory) 96%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: box-shadow var(--h-base); }
 .hd[data-scrolled="true"] { box-shadow: 0 10px 24px -18px rgba(34,35,33,.6); }
-.hd-in { display: flex; align-items: center; gap: var(--s2); height: calc(var(--navh) - 8px); padding: 0 var(--gut); max-width: 1320px; margin: 0 auto; transition: height var(--h-base) var(--h-ease); }
-.hd .dhaka.trim { --bh: 8px; }
+.hd-in { display: flex; align-items: center; gap: var(--s2); height: calc(var(--navh) - 12px); padding: 0 var(--gut); max-width: 1320px; margin: 0 auto; transition: height var(--h-base) var(--h-ease); }
+.hd .dhaka { --bh: 12px; }
 .hd-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
 .hd-brand img { width: 44px; height: auto; }
 .hd-brand b { display: block; font: 500 19px/1 var(--hf-display); letter-spacing: -.01em; white-space: nowrap; }
@@ -74,9 +76,9 @@ h1, h2, h3 { font-family: var(--hf-display); font-weight: 500; letter-spacing: -
 .hd-menu i { display: block; width: 22px; height: 2px; background: var(--h-charcoal); border-radius: 2px; }
 .hd-r .cur { display: none; }
 @media (min-width: 960px) {
-  .hd .dhaka.trim { --bh: 10px; }
-  .hd-in { height: calc(var(--navh) - 10px); }
-  .hd[data-scrolled="true"] .hd-in { height: calc(var(--navh) - 22px); }
+  .hd .dhaka { --bh: 16px; }
+  .hd-in { height: calc(var(--navh) - 16px); }
+  .hd[data-scrolled="true"] .hd-in { height: calc(var(--navh) - 28px); }
   .hd-brand { margin-right: 0; } .hd-brand img { width: 58px; } .hd-brand b { font-size: 23px; }
   .hd-links { display: flex; gap: clamp(14px, 2.4vw, 34px); margin: 0 auto; }
   .hd-links a { position: relative; text-decoration: none; font: 500 14.5px/1 var(--hf-ui); color: var(--h-ink); padding: 12px 0; transition: color var(--h-fast); }
@@ -438,8 +440,8 @@ summary { font: 500 14px/1.4 var(--hf-ui); letter-spacing: 0; text-transform: no
 .line-price { font: 500 19px/1 var(--hf-display); }
 .mbook-nav { font: 500 13px/1 var(--hf-ui); letter-spacing: 0; text-transform: none; color: var(--h-mute); }
 /* forms: calm white panels, a woven trim on top, no decoration inside */
-.book { position: relative; background: var(--h-white); border-radius: 6px; box-shadow: var(--h-shadow-lift); overflow: hidden; padding-top: calc(clamp(16px, 3vw, 30px) + 10px); }
-.book::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: var(--h-crimsonDeep) url(/media/dhaka-trim.webp) repeat-x center / auto 100%; }
+.book { position: relative; background: var(--h-white); border-radius: 6px; box-shadow: var(--h-shadow-lift); overflow: hidden; padding-top: calc(clamp(16px, 3vw, 30px) + 12px); }
+.book::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 12px; background: var(--h-wovenBlack) url(/media/dhaka-trim.webp) repeat-x center / auto 100%; box-shadow: 0 4px 8px -5px rgba(23,23,20,.45); }
 .fields label, .field { font: 500 13px/1 var(--hf-ui); letter-spacing: 0; text-transform: none; color: var(--h-ink); }
 .fields input { border-radius: 6px; min-height: 46px; border-color: rgba(34,35,33,.34); }
 .fields input:focus-visible { outline: 2px solid var(--h-forest); outline-offset: 1px; border-color: var(--h-forest); }
@@ -470,3 +472,33 @@ summary { font: 500 14px/1.4 var(--hf-ui); letter-spacing: 0; text-transform: no
 .page > .fine { margin-top: var(--s4); }
 .stage-missing, .stage-missing span { color: var(--h-ink); } .stage-missing small { color: var(--h-ink); opacity: 1; }
 .strip:focus-visible { outline: 2px solid var(--h-forest); outline-offset: 4px; }
+
+/* ============ the two cultural assets ============ */
+/* Dhaka cloth: menu accents use the second thin strip; cards and forms the first; small dividers the third */
+.menu-sec .band, .leaf.cover .band { background-image: url(/media/dhaka-trim-b.webp); }
+.leaf.cover .band { --bh: 16px; }
+.hm-dine figure .dhaka.v { --bh: 16px; background-image: url(/media/dhaka-trim-v.webp); }
+.hm-story { position: relative; } .hm-story-band { position: absolute; inset: 0 0 auto 0; --bh: 30px; }
+.story-trim { margin-top: var(--s4); max-width: 320px; }
+.orn { display: flex; align-items: center; gap: 12px; width: 132px; color: rgba(34,35,33,.3); }
+.orn::before, .orn::after { content: ""; flex: 1; height: 1px; background: currentColor; }
+.orn .motif { --ms: 20px; }
+.hm-tiers li { position: relative; padding-left: 22px; }
+.hm-tiers li::before { content: ""; position: absolute; left: 0; top: 5px; width: 14px; aspect-ratio: 1; background: url(/media/dhaka-motif.webp) center / contain no-repeat; }
+/* Thakali flag: its own four colours, in its own order, never restyled. The hairline is a mount so the white
+   and black bands stay visible on light and dark pages; it is not part of the flag. */
+.tflag { display: inline-block; flex: none; width: 48px; height: auto; aspect-ratio: 16 / 9; vertical-align: middle; border-radius: 1px; box-shadow: 0 0 0 1px rgba(34,35,33,.22), 0 2px 5px -2px rgba(23,23,20,.4); }
+.on-dark .tflag, .ft .tflag, .drawer .tflag, .mc .tflag { box-shadow: 0 0 0 1px rgba(249,245,235,.34), 0 2px 5px -2px rgba(0,0,0,.6); }
+.tflag-rule { display: block; height: 8px; background: linear-gradient(to bottom, #CB0F29 0 25%, #0C8617 25% 50%, #FFFFFF 50% 75%, #121212 75% 100%); }
+.drawer-top b { display: flex; align-items: center; gap: 10px; }
+.hm-flagline { display: flex; align-items: center; gap: 12px; }
+.mc-flag { width: 4.4cqw; margin-right: 1.5cqw; vertical-align: -0.35cqw; border-radius: .2cqw; }
+.mc-pahuna .tflag { box-shadow: 0 0 0 1px rgba(34,35,33,.25); }
+.flag-sec { margin-top: var(--s7); display: grid; gap: var(--s5); }
+.flag-in { display: grid; gap: var(--s4); align-items: center; }
+.flag-big { width: 100%; max-width: 560px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(34,35,33,.22), var(--h-shadow-lift); }
+.flag-copy { display: grid; gap: 10px; } .flag-copy h2 { font-size: clamp(30px, 4.4vw, 52px); } .flag-copy h3 { font-size: clamp(20px, 2.6vw, 28px); margin-top: 10px; } .flag-copy p { max-width: 54ch; }
+.flag-bands { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; font: 500 15px/1 var(--hf-ui); }
+.flag-bands li { display: flex; align-items: center; gap: 8px; } .flag-bands i { width: 18px; height: 10px; border-radius: 1px; box-shadow: 0 0 0 1px rgba(34,35,33,.3); }
+.flag-bands .np { color: var(--h-mute); font-weight: 500; }
+@media (min-width: 900px) { .flag-in { grid-template-columns: 1fr 1fr; gap: 48px; } }

@@ -40,8 +40,16 @@ export const MEDIA: MediaSlot[] = [
   { id: 'rooms.triple', file: 'room-3.jpg', category: 'accommodation', alt: 'Triple room with three beds.', focus: [50, 55], aspect: { mobile: '4:3', desktop: '4:3' }, minWidth: 1800, status: 'provisional-ai', usedOn: ['/stay'], brief: 'A real three-bed room from the doorway.' },
   { id: 'rooms.group', file: 'room-5.jpg', category: 'accommodation', alt: 'Group room with five beds.', focus: [50, 55], aspect: { mobile: '4:3', desktop: '4:3' }, minWidth: 1800, status: 'provisional-ai', usedOn: ['/stay'], brief: 'A real five-bed room from the doorway.' },
   { id: 'rewards.village', file: 'rewards-village.jpg', category: 'heritage', alt: 'Pen drawing of stone houses in a Mustang village below a snow mountain.', focus: [70, 40], aspect: { mobile: '3:2', desktop: '3:2' }, minWidth: 1000, status: 'illustration', usedOn: ['/rewards'], brief: 'Illustration, AI-made. A hand drawing by an artist the family chooses would replace it.' },
-  { id: 'brand.dhaka-band', file: 'dhaka-band.webp', category: 'brand', alt: '', focus: [50, 50], aspect: { mobile: 'repeats', desktop: 'repeats' }, minWidth: 339, status: 'provisional-ai', usedOn: ['every page'],
-    brief: 'A flat, evenly lit photograph of a real Dhaka cloth strip, cut so the left and right edges join without a seam.' },
+  { id: 'brand.dhaka-band', file: 'dhaka-band.webp', category: 'brand', alt: '', focus: [50, 50], aspect: { mobile: 'repeats', desktop: 'repeats' }, minWidth: 412, status: 'provisional-ai', usedOn: ['every page: header, footer', '/'],
+    brief: 'Primary band, cut from the large strip of the approved prototype sheet. To replace: a flat, evenly lit photograph of a real Dhaka strip from Nepal, then run scripts/cut-dhaka.py.' },
+  { id: 'brand.dhaka-trim', file: 'dhaka-trim.webp', category: 'brand', alt: '', focus: [50, 50], aspect: { mobile: 'repeats', desktop: 'repeats' }, minWidth: 440, status: 'provisional-ai', usedOn: ['/rewards', '/stay', '/table', '/build', '/'],
+    brief: 'Thin trim 1 (stars and small diamonds), cut from the same sheet. Membership card, booking and form panels.' },
+  { id: 'brand.dhaka-trim-b', file: 'dhaka-trim-b.webp', category: 'brand', alt: '', focus: [50, 50], aspect: { mobile: 'repeats', desktop: 'repeats' }, minWidth: 518, status: 'provisional-ai', usedOn: ['/menu'],
+    brief: 'Thin trim 2 (stepped chevrons), cut from the same sheet. Menu section accents and the menu book cover.' },
+  { id: 'brand.dhaka-trim-c', file: 'dhaka-trim-c.webp', category: 'brand', alt: '', focus: [50, 50], aspect: { mobile: 'repeats', desktop: 'repeats' }, minWidth: 564, status: 'provisional-ai', usedOn: ['/story'],
+    brief: 'Thin trim 3 (eight-point stars), cut from the same sheet. Small content dividers.' },
+  { id: 'brand.dhaka-motif', file: 'dhaka-motif.webp', category: 'brand', alt: '', focus: [50, 50], aspect: { mobile: '1:1', desktop: '1:1' }, minWidth: 192, status: 'provisional-ai', usedOn: ['every page: dividers, loading', '/rewards'],
+    brief: 'The compact diamond between the stars of the large strip. Section marks, separators and the loading mark.' },
 ];
 export const mediaSlot = (id: string): MediaSlot => { const m = MEDIA.find(x => x.id === id); if (!m) throw new Error(`Unknown media slot: ${id}`); return m; };
 export const MEDIA_STATUS_LABEL: Record<MediaStatus, string> = { 'provisional-ai': 'Provisional (AI)', 'owner-generated': 'Generated image sent by owner', 'owner-supplied': 'Sent by owner', illustration: 'Illustration' };

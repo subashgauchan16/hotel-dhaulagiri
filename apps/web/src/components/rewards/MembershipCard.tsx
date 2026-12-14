@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { TIERS, nextTier, type Member, type TierId } from '@dhaulagiri/core';
+import { ThakaliFlag } from '@/components/ThakaliFlag';
 import { HeritageBand } from './HeritagePattern';
 import { MembershipCardMaterial } from './MembershipCardMaterial';
 
@@ -34,7 +35,7 @@ export function MembershipCard({ member, design }: { member: Member; design?: Ti
             <MembershipCardMaterial tier={shown} />
             <HeritageBand vertical className="mc-strip" />
             <div className="mc-body">
-              <p className="mc-brand"><b>Hotel Dhaulagiri</b><small>Pure Thakali · Pokhara</small></p>
+              <p className="mc-brand"><b>Hotel Dhaulagiri</b><small><ThakaliFlag className="mc-flag" decorative />Pure Thakali · Pokhara</small></p>
               <p className="mc-who"><span className="mc-name">{member.name}</span><span className="mc-id">{member.id}</span></p>
               <p className="mc-tier"><span className="mc-tier-name">{tier.name}</span><em>{tier.meaning}</em><span className="mc-tier-ne" lang="ne">{tier.nameNe}</span></p>
               {preview

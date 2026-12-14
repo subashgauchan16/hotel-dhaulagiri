@@ -30,12 +30,34 @@ Uploading from the dashboard is not built. It needs picture storage and staff si
 General: natural warm light, no flash, no heavy filters, nothing staged that a guest would not find.
 Landscape originals at the widths above give enough room for every crop.
 
-## The Dhaka band
+## The Dhaka band, trims and motif
 
-The woven band across the site (`dhaka-band.webp`, `dhaka-trim.webp`, `dhaka-motif.webp`) is cut from a
-generated textile reference, joined so it repeats without a seam. It is **provisional**. Its motifs have not
-been checked against real Nepali Dhaka and are not presented as historically authentic.
+All woven pieces are cut from one picture, `assets/source/dhaka-reference.png` (the approved prototype sheet),
+by `scripts/cut-dhaka.py`. Nothing is drawn: the script finds where each strip repeats, cuts whole repeats and
+blends a few pixels at the join so the cloth tiles without a seam. It never stretches the cloth.
 
-To replace it with the family's own cloth: lay a strip flat, light it evenly from both sides, photograph it
-square-on at 2000 px or longer along the strip, and send it. The band, trim and motif are cut from that one
-photograph and every page updates.
+| File | Cut from | Used for |
+|---|---|---|
+| `dhaka-band.webp` | the large strip | header accent, hero divider, footer, the opening edge of the story section |
+| `dhaka-trim.webp` | thin strip 1 (stars and diamonds) | membership card, booking and form panels |
+| `dhaka-trim-b.webp` | thin strip 2 (stepped chevrons) | menu section accents, menu book cover |
+| `dhaka-trim-c.webp` | thin strip 3 (eight-point stars) | small content dividers |
+| `dhaka-motif.webp` | the compact diamond in the large strip | section marks, separators, loading |
+
+The sheet is a **design-direction prototype**, not an authenticated historical cloth, and the site does not
+claim otherwise.
+
+To move to the family's own cloth: lay a strip flat, light it evenly from both sides, photograph it square-on
+(2000 px or longer along the strip), save it as `assets/source/dhaka-reference.png`, update the strip
+positions at the top of `scripts/cut-dhaka.py`, and run it. File names stay the same, so no page changes.
+
+## The Thakali flag
+
+The flag is not a picture file. It is drawn by the `ThakaliFlag` component from `thakaliFlag` in
+`packages/tokens`: four equal horizontal bands, red, green, white, black from the top, 16 wide by 9 tall,
+colours measured from the image the family supplied. Rules kept in code and in use:
+
+- The order, proportions and colours are never changed, and nothing is added to it.
+- A hairline around it is a mount so the white and black bands show on any background; it is not part of the flag.
+- Its colours are not used for membership tiers, status or general interface colour.
+- The site states no meanings for the colours. If the family wants them told, they supply the words.

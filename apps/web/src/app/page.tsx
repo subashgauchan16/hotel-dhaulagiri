@@ -4,6 +4,7 @@ import { DhakaBand, Motif } from '@/components/Heritage';
 import { Price } from '@/components/Price';
 import { Reveal } from '@/components/Reveal';
 import { SlotImage } from '@/components/SlotImage';
+import { ThakaliFlag } from '@/components/ThakaliFlag';
 import { MembershipCard } from '@/components/rewards/MembershipCard';
 import './rewards/rewards.css';
 import { pic } from '@/lib/pic';
@@ -63,10 +64,11 @@ export default function Home() {
       </Reveal>
 
       <Reveal as="section" className="hm-story on-dark" labelledBy="story-h">
+        <DhakaBand className="hm-story-band" />
         <div className="hm-in">
           <div className="hm-story-art"><SlotImage slot="home.story" sizes="(min-width: 900px) 520px, 100vw" /></div>
           <div className="hm-copy">
-            <p className="np" lang="ne">हाम्रो कथा · {STORY_GUIDES.ne}</p>
+            <p className="hm-flagline"><ThakaliFlag width={36} /><span className="np" lang="ne">हाम्रो कथा · {STORY_GUIDES.ne}</span></p>
             <h2 id="story-h">Where our food comes from.</h2>
             <p className="lede">Our people come from Thak Khola, a high valley in Mustang, where Thakali families fed whoever came down the salt road. Our family brought that kitchen to Prithvi Chowk.</p>
             <div className="row"><Link className="pill" href="/story">Read our story</Link></div>

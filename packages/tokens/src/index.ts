@@ -122,12 +122,30 @@ export const paperGrain = uri(`<svg xmlns="http://www.w3.org/2000/svg" width="22
  * replacing these files (same names, seamless left-to-right) changes the band everywhere.
  */
 export const dhaka = {
-  /** Primary heritage band: the full pattern. Header, hero transitions, footer, major section boundaries. */
-  band: 'dhaka-band.webp', bandVertical: 'dhaka-band-v.webp', bandRatio: 339 / 240,
-  /** Secondary trim: the selvedge and bead row only. Cards, separators, booking, menu transitions. */
-  trim: 'dhaka-trim.webp', trimVertical: 'dhaka-trim-v.webp', trimRatio: 477 / 56,
-  /** Signature motif: one woven diamond. Headings, milestones, loading. */
+  /** Primary heritage band: the large strip of the reference. Header accent, hero divider, footer, major section transitions. */
+  band: 'dhaka-band.webp', bandVertical: 'dhaka-band-v.webp', bandRatio: 412 / 288,
+  /** Secondary trims: the three thin strips of the reference. Membership card, forms, menu accents, small dividers. */
+  trim: 'dhaka-trim.webp', trimVertical: 'dhaka-trim-v.webp', trimRatio: 440 / 123,
+  trimB: 'dhaka-trim-b.webp', trimBRatio: 518 / 94,
+  trimC: 'dhaka-trim-c.webp', trimCRatio: 564 / 100,
+  /** Micro motif: the compact diamond between the stars of the large strip. Headings, separators, loading. */
   motif: 'dhaka-motif.webp',
+  /** All cut by scripts/cut-dhaka.py from assets/source/dhaka-reference.png: an approved prototype, not an authenticated historical cloth. */
+  source: 'assets/source/dhaka-reference.png',
+} as const;
+
+/**
+ * The Thakali flag as supplied by the family: four equal horizontal bands, top to bottom, 16:9.
+ * These colours belong to the flag only. They are never used for membership tiers, status or general interface colour.
+ */
+export const thakaliFlag = {
+  ratio: [16, 9] as const,
+  bands: [
+    { name: 'Red', nameNe: 'रातो', color: '#CB0F29' },
+    { name: 'Green', nameNe: 'हरियो', color: '#0C8617' },
+    { name: 'White', nameNe: 'सेतो', color: '#FFFFFF' },
+    { name: 'Black', nameNe: 'कालो', color: '#121212' },
+  ],
 } as const;
 
 /** Scoped CSS custom properties for the heritage design system. */

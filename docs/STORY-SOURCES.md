@@ -16,3 +16,9 @@ redrawn dress is right. The guides Didi and Dai are invented characters.
 
 The Thakali flag: no reliable picture or description was found online. The app's colours do not claim to be
 the flag. A flag image from the family is needed before it is used anywhere.
+
+## Thakali flag (added 14 December 2026)
+
+The owner supplied the flag image: four equal horizontal bands, red, green, white, black from the top.
+It is drawn from that image by the `ThakaliFlag` component. No published source for the meaning of the
+colours was found that could be trusted, so the site states none.

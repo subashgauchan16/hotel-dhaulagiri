@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { HOTEL } from '@dhaulagiri/core';
-import { DhakaBand, Motif } from './Heritage';
+import { DhakaBand } from './Heritage';
+import { FlagRule, ThakaliFlag } from './ThakaliFlag';
 
-/** The site footer: the primary woven band, then who we are, where we are and where to go next. */
+/** The site footer: the primary woven band, who we are, where we are, where to go next, and the Thakali flag as a small signature. */
 export function SiteFooter() {
   return (
     <footer className="ft">
@@ -26,9 +27,10 @@ export function SiteFooter() {
         </div>
         <div className="ft-fine">
           <p>Some pictures here are AI renderings until our photo shoot, and prices marked &ldquo;sample&rdquo; are not yet confirmed. Booking and table requests are sent by you to the hotel; nothing is charged or confirmed on this site.</p>
-          <p className="ft-sig"><Motif size={20} />Thakali · Pokhara</p>
+          <p className="ft-sig"><ThakaliFlag width={32} />Thakali · Pokhara</p>
         </div>
       </div>
+      <FlagRule />
     </footer>
   );
 }

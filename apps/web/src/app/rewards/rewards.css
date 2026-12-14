@@ -17,8 +17,9 @@
 
 /* ---- woven band and ornament ---- */
 .hband { height: 22px; background: var(--h-wovenBlack) url(/media/dhaka-band.webp) repeat-x center / auto 100%; box-shadow: 0 6px 10px -7px rgba(23,23,20,.5); }
-.hband.v { height: auto; width: 14px; background: var(--h-wovenBlack) url(/media/dhaka-band-v.webp) repeat-y center / 100% auto; box-shadow: none; }
-.orn { display: block; color: var(--h-charcoal); }
+/* the card strip is the first thin trim of the reference, not the full band */
+.hband.v { height: auto; width: 14px; background: var(--h-wovenBlack) url(/media/dhaka-trim-v.webp) repeat-y center / 100% auto; box-shadow: none; }
+.mc-back-band { background-image: url(/media/dhaka-trim.webp); }
 
 /* ---- hero ---- */
 .rw-hero { position: relative; padding: var(--s5) 0 var(--s3); min-height: clamp(300px, 50vw, 520px); display: flex; align-items: center; }

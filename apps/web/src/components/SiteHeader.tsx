@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { CURRENCIES, type CurrencyCode } from '@dhaulagiri/core';
+import { ThakaliFlag } from './ThakaliFlag';
 import { DhakaBand } from './Heritage';
 import { useCurrency } from './Providers';
 
@@ -43,10 +44,10 @@ export function SiteHeader() {
             <button type="button" className="hd-menu" aria-label="Open the menu of pages" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}><i /><i /><i /></button>
           </div>
         </div>
-        <DhakaBand level="trim" />
+        <DhakaBand />
       </header>
       <dialog ref={drawer} className="drawer" aria-label="Pages" onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
-        <div className="drawer-top"><b>Hotel Dhaulagiri</b><button type="button" className="drawer-close" onClick={() => drawer.current?.close()}>Close</button></div>
+        <div className="drawer-top"><b><ThakaliFlag width={30} />Hotel Dhaulagiri</b><button type="button" className="drawer-close" onClick={() => drawer.current?.close()}>Close</button></div>
         <nav aria-label="Pages">{NAV.map(l => <Link key={l.href} href={l.href} prefetch={l.href === '/' ? false : undefined} aria-current={current(l.href)} onClick={() => drawer.current?.close()}>{l.label}<span lang="ne">{l.ne}</span></Link>)}</nav>
         <div className="drawer-foot on-dark"><Currency id="cur-drawer" /><Link className="pill fill" href="/stay#book" onClick={() => drawer.current?.close()}>Book a room</Link></div>
         <DhakaBand />

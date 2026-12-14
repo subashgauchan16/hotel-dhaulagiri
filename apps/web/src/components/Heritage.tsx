@@ -1,6 +1,11 @@
-/** The woven Dhaka band as fabric. `level` picks the primary band or the thinner trim. Decorative. */
-export function DhakaBand({ level = 'band', vertical = false, className = '' }: { level?: 'band' | 'trim'; vertical?: boolean; className?: string }) {
-  return <div className={`dhaka${level === 'trim' ? ' trim' : ''}${vertical ? ' v' : ''} ${className}`} aria-hidden="true" />;
+/**
+ * The woven Dhaka band as fabric, cut from the reference textile. `level` picks the primary band (header, hero,
+ * footer, major transitions) or one of the three thin trims: `trim` for cards and forms, `trim-b` for menu
+ * accents, `trim-c` for small dividers. Decorative, so hidden from screen readers.
+ */
+export function DhakaBand({ level = 'band', vertical = false, className = '' }: { level?: 'band' | 'trim' | 'trim-b' | 'trim-c'; vertical?: boolean; className?: string }) {
+  const cls = level === 'band' ? '' : level === 'trim' ? ' trim' : ` trim ${level === 'trim-b' ? 'b' : 'c'}`;
+  return <div className={`dhaka${cls}${vertical ? ' v' : ''} ${className}`} aria-hidden="true" />;
 }
 /** The signature woven diamond. */
 export function Motif({ size, className = '' }: { size?: number; className?: string }) {
