@@ -178,9 +178,6 @@ details[open] > summary { margin-bottom: 12px; }
 .err { color: var(--c-danger); font-size: 14px; min-height: 1em; }
 .slip { background: #fff; border: 1px dashed rgba(33,18,15,.4); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; font-size: 14px; }
 .slip pre { margin: 0; white-space: pre-wrap; font: 400 14.5px/1.5 var(--f-body); }
-/* rewards */
-  background: linear-gradient(135deg, #6a1a25, var(--c-oxblood) 55%, #2a080d); box-shadow: 0 30px 60px -24px rgba(0,0,0,.9), inset 0 0 0 1px rgba(201,165,97,.5), inset 0 1px 0 rgba(255,255,255,.12);
-  transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s ease-out; }
 /* visit */
 .visit-img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 45%; border-radius: 14px; margin: 24px 0; }
 .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px var(--gut); margin-bottom: 26px; }
