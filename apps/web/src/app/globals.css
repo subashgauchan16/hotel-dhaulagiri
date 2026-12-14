@@ -499,3 +499,6 @@ summary { font: 500 14px/1.4 var(--hf-ui); letter-spacing: 0; text-transform: no
 
 .page.after-stage { padding-top: var(--s5); }
 .extras .dot { box-shadow: 0 0 0 1px rgba(34,35,33,.3); }
+.hm-rail .ph { background: linear-gradient(165deg, #1B4332, #10291F); }
+.hm-rail .ph img.cut.wide { width: 88%; height: auto; }
+.hm-rail a:hover .ph img.cut { scale: 1.05; }

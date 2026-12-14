@@ -28,7 +28,7 @@ for f in sorted(os.listdir(src)):
     for w in WIDTHS:
         w = min(w, im.width)
         if w in made: continue
-        im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(os.path.join(out, f'{slug}-{w}.webp'), 'WEBP', quality=80, alpha_quality=90, method=6)
+        im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(os.path.join(out, f'{slug}-{w}.webp'), 'WEBP', quality=80, alpha_quality=90, method=4)
         made.append(w)
     manifest[slug] = {'widths': made, 'w': im.width, 'h': im.height}
     print(slug, im.size, [os.path.getsize(os.path.join(out, f'{slug}-{w}.webp')) // 1024 for w in made], 'KB')

@@ -4,14 +4,15 @@ import { DhakaBand, Motif } from '@/components/Heritage';
 import { Price } from '@/components/Price';
 import { Reveal } from '@/components/Reveal';
 import { SlotImage } from '@/components/SlotImage';
-import { ThaliStage } from '@/components/ThaliStage';
+import { ThaliStage } from '@/components/FoodStage';
 import { ThakaliFlag } from '@/components/ThakaliFlag';
 import { MembershipCard } from '@/components/rewards/MembershipCard';
 import './rewards/rewards.css';
-import { pic } from '@/lib/pic';
+import { iso } from '@/lib/pic';
 
 const thali = MENU.find(m => m.slug === 'mutton-thali')!;
-const signature = MENU.filter(m => m.image);
+/** The thalis have the stage above; this rail is everything else that has a picture. */
+const signature = MENU.filter(m => m.category !== 'thali' && iso(m.slug));
 
 /** Welcome: the hotel in seven movements, each composed differently. */
 export default function Home() {
@@ -31,11 +32,11 @@ export default function Home() {
 <ThaliStage kicker="The Thakali table" title={<>Rice in the middle, and everything we cook around it.</>} lede="A thali comes whole. Add chicken or mutton, or keep it to vegetables: nothing is missing either way." />
 
       <Reveal as="section" className="hm-sig" labelledBy="sig-h">
-        <div className="hm-in hm-sig-head"><div><p className="eyebrow">Food and drinks</p><h2 id="sig-h">What we are known for.</h2></div><Link className="pill" href="/menu">Everything we serve</Link></div>
+        <div className="hm-in hm-sig-head"><div><p className="eyebrow">Food and drinks</p><h2 id="sig-h">And to go with it.</h2></div><Link className="pill" href="/menu">Everything we serve</Link></div>
         <ul className="hm-rail">
           {signature.map(m => (
             <li key={m.slug}><Link href={`/menu/${m.slug}`}>
-              <span className="ph"><img className={m.cutout ? 'cut' : undefined} {...pic(m.image, '(min-width: 760px) 340px, 72vw')} alt="" loading="lazy" /></span>
+              <span className="ph">{(() => { const c = iso(m.slug, '(min-width: 760px) 280px, 64vw'); return c ? <img className={c.width >= c.height ? 'cut wide' : 'cut'} {...c} alt="" loading="lazy" /> : null; })()}</span>
               <span><strong>{m.name}</strong><span className="line"><span className="np" lang="ne">{m.nameNe}</span><Price npr={m.priceNpr} status={m.priceStatus} className="price sm" /></span></span>
             </Link></li>))}
         </ul>

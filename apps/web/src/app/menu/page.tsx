@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { CATEGORIES, MENU } from '@dhaulagiri/core';
 import { Marquee } from '@/components/Marquee';
 import { MenuBook } from '@/components/MenuBook';
-import { ThaliStage } from '@/components/ThaliStage';
+import { DrinkStage, ThaliStage } from '@/components/FoodStage';
 import { ProductStage } from '@/components/ProductStage';
 import { Price } from '@/components/Price';
 import { pic } from '@/lib/pic';
@@ -27,6 +27,9 @@ export default function MenuPage() {
         {GALLERY.map(g => <li key={g.src}><img {...pic(g.src, '(min-width: 760px) 420px, 62vw')} alt={g.alt} loading="lazy" /></li>)}
       </ul>
       <MenuBook />
+      </div>
+    <DrinkStage kicker="Drinks" title={<>Something to drink with it.</>} lede="Chiya from the kettle, raksi made in our own house, and cold bottles." />
+    <div className="page after-stage">
       <h2 className="all-dishes" id="full-menu">The full menu</h2>
       {CATEGORIES.map(c => (
         <section key={c.id} className="menu-sec" aria-labelledby={`c-${c.id}`}>
@@ -43,7 +46,7 @@ export default function MenuPage() {
           </ul>
         </section>
       ))}
-      <p className="fine">Prices marked “sample” and items marked “proposed” are placeholders until the hotel confirms them. Ask our staff about allergens: the kitchen has not yet published an allergen list. The thali pictures are provisional: cut out of our existing pictures with AI until the photo shoot.</p>
+      <p className="fine">Prices marked “sample” and items marked “proposed” are placeholders until the hotel confirms them. Ask our staff about allergens: the kitchen has not yet published an allergen list. Food and drink pictures are provisional, made with AI until the photo shoot; soft drinks are shown as plain bottles.</p>
     </div>
     </>
   );

@@ -28,7 +28,7 @@ export default async function DishPage({ params }: { params: Promise<{ slug: str
               <ol className="parts">{item.parts.map((p, k) => <li key={p.name}><span className="num">{String(k + 1).padStart(2, '0')}</span><strong>{p.name}</strong><span>{p.gloss}</span></li>)}</ol>
             </details>)}
           <details><summary>Dietary and allergen information</summary>
-            <p>{item.diet === 'veg' ? 'No meat or fish on this plate.' : item.diet === 'drink' ? 'A drink.' : 'Contains meat.'} Allergen details are not yet confirmed by the kitchen, so please ask our staff before you order. Nutrition figures are not available.</p>
+            <p>{item.diet === 'veg' ? 'No meat or fish on this plate.' : item.diet === 'drink' ? 'A drink.' : item.diet === 'ask' ? 'Please ask our staff whether this dish contains meat or egg.' : 'Contains meat.'} Allergen details are not yet confirmed by the kitchen, so please ask our staff before you order. Nutrition figures are not available.</p>
           </details>
           {item.listing === 'sample' && <p className="fine">Proposed item: the hotel has not yet confirmed it serves this.</p>}
           <div className="row"><Link className="pill fill" href="/visit">Come and eat</Link><Link className="pill" href={`/menu/${next.slug}`}>Next: {next.name}</Link></div>

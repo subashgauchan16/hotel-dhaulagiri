@@ -40,7 +40,7 @@ export default function Dish() {
       {item.listing === 'sample' && <View style={{ alignSelf: 'flex-start', marginTop: space.sm }}><Tag label="Proposed item" /></View>}
       <Pill kind="fill" label="Add to basket" onPress={() => { add(item.slug); router.back(); }} style={{ marginTop: space.lg }} />
       {item.parts && <Section title={`On the plate (${item.parts.length})`}>{item.parts.map((p, i) => <View key={p.name} style={st.part}><T v="label" style={{ color: color.gold, width: 28 }}>{String(i + 1).padStart(2, '0')}</T><View style={{ flex: 1 }}><T v="title" style={{ fontSize: 19 }}>{p.name}</T><T v="dim">{p.gloss}</T></View></View>)}</Section>}
-      <DemoNote>{`${item.diet === 'veg' ? 'No meat or fish on this plate.' : item.diet === 'drink' ? 'A drink.' : 'Contains meat.'} Allergen details are not yet confirmed by the kitchen. Please ask our staff.`}</DemoNote>
+      <DemoNote>{`${item.diet === 'veg' ? 'No meat or fish on this plate.' : item.diet === 'drink' ? 'A drink.' : item.diet === 'ask' ? 'Please ask our staff whether this dish contains meat or egg.' : 'Contains meat.'} Allergen details are not yet confirmed by the kitchen. Please ask our staff.`}</DemoNote>
     </Screen>
   );
 }

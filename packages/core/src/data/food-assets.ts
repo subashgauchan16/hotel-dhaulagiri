@@ -29,28 +29,50 @@ export interface FoodAssetSet {
   approval: AssetApproval;
   /** What was done to make it, and what the real photograph should be. */
   note: string;
+  /** Showcase only: how tall it stands beside the others (a beer bottle is 1). Plates leave this out. */
+  stageScale?: number;
+  /** Showcase only: served hot, so a little steam rises from it. */
+  steam?: boolean;
 }
 
 const thali = (slug: string, original: string, alt: string, what: string): FoodAssetSet => ({
-  slug, original, isolated: `food/${slug}`, hero: `food/${slug}-1400.webp`, thumbnail: `food/${slug}-200.webp`, depthMap: null, video: null, model: null, focus: [50, 52], alt,
+  slug, original, isolated: `food/${slug}`, hero: `food/${slug}-1400.webp`, thumbnail: `food/${slug}-200.webp`, depthMap: null, video: null, model: null, focus: [50, 52], alt, steam: true,
   approval: 'provisional-generated',
   note: `${what} Background removed and the cropped parts of the plate rim rebuilt with AI from the existing picture; the food and its arrangement were kept. Replace with a cut-out of the real plate, shot from the same three-quarter angle.`,
+});
+
+/** A cut-out made in this project. 'edit': made from an existing picture, keeping the dish. 'text': generated from a written description, with no source photograph. */
+const cut = (slug: string, original: string | null, alt: string, made: 'edit' | 'text', extra: { stageScale?: number; steam?: boolean; unbranded?: boolean; top?: number } = {}): FoodAssetSet => ({
+  slug, original, isolated: `food/${slug}`, hero: `food/${slug}-${extra.top ?? 1400}.webp`, thumbnail: `food/${slug}-200.webp`, depthMap: null, video: null, model: null, focus: [50, 52], alt,
+  approval: 'provisional-generated', ...(extra.stageScale ? { stageScale: extra.stageScale } : {}), ...(extra.steam ? { steam: true } : {}),
+  note: (made === 'edit'
+    ? 'Background removed with AI from the existing picture; the dish and its arrangement were kept.'
+    : 'Generated with AI from a written description at the owner\'s request. There is no source photograph, so the plating, vessel and portion are a guess.')
+    + (extra.unbranded ? ' Shown as a plain unlabelled bottle on purpose: brand labels were not generated.' : '')
+    + ' Replace with a cut-out of the real item.',
 });
 
 export const FOOD_ASSETS: FoodAssetSet[] = [
   thali('chicken-thali', 'thali-chicken.jpg', 'Chicken Thakali thali on a steel plate: rice in the middle, chicken curry, dal, vegetables, greens, papad, salad and pickles around it.', 'Benchmark dish.'),
   thali('mutton-thali', 'thali-mutton.jpg', 'Mutton Thakali thali on a steel plate: rice in the middle, dark mutton curry, dal, vegetables, greens, papad, salad and pickles around it.', ''),
   thali('veg-thali', 'thali-veg.jpg', 'Veg Thakali thali on a steel plate: rice in the middle, potato curry, dal, vegetables, greens, papad, salad and pickles around it.', ''),
-  { slug: 'chicken-chilli', original: 'chilli.jpg', isolated: null, hero: 'chilli.jpg', thumbnail: 'chilli.jpg', depthMap: null, video: null, model: null, focus: [50, 50], alt: 'A plate of chicken chilli.', approval: 'owner-supplied',
-    note: 'Not yet isolated. Next: cut-out from this picture, same angle and light as the thalis.' },
+  cut('chicken-chilli', 'chilli.jpg', 'Chicken chilli on a speckled ceramic plate: glazed fried chicken with red and green peppers, onion and green chilli.', 'edit'),
   { slug: 'momo', original: null, isolated: null, hero: null, thumbnail: null, depthMap: null, video: null, model: null, focus: [50, 50], alt: '', approval: 'missing',
-    note: 'No picture exists. A real photograph is needed, or approval to generate a provisional one.' },
-  { slug: 'gorkha-strong', original: 'gorkha.webp', isolated: 'gorkha.webp', hero: 'gorkha.webp', thumbnail: 'gorkha.webp', depthMap: null, video: null, model: null, focus: [50, 50], alt: 'A bottle of Gorkha Strong.', approval: 'owner-supplied',
-    note: 'Existing cut-out bottle. Next: condensation, contact shadow and the same light as the food.' },
-  { slug: 'tuborg', original: 'tuborg.webp', isolated: 'tuborg.webp', hero: 'tuborg.webp', thumbnail: 'tuborg.webp', depthMap: null, video: null, model: null, focus: [50, 50], alt: 'A bottle of Tuborg.', approval: 'owner-supplied',
-    note: 'Existing cut-out bottle. Next: condensation, contact shadow and the same light as the food.' },
-  { slug: 'milk-tea', original: 'chiya.jpg', isolated: null, hero: 'chiya.jpg', thumbnail: 'chiya.jpg', depthMap: null, video: null, model: null, focus: [45, 60], alt: 'A brass cup of milk tea steaming on a wooden table.', approval: 'provisional-generated',
-    note: 'AI picture made earlier for the rewards page; not yet shown on the menu. Next: isolated cup with steam, then the real cup the hotel serves.' },
+    note: 'No picture exists and the hotel has not confirmed it serves momo. Nothing was generated.' },
+  cut('fried-chicken', null, 'Crisp golden fried chicken pieces on a steel plate with rings of raw onion.', 'text'),
+  cut('french-fries', null, 'A pile of golden french fries on a steel plate.', 'text'),
+  cut('ramen-noodles', null, 'A cream bowl of wavy noodles in golden broth with spring onion, carrot and cabbage.', 'text', { steam: true }),
+  cut('sadheko-bhatmas', null, 'Roasted soybeans tossed with red onion, green chilli and coriander in a small steel bowl.', 'text'),
+  cut('milk-tea', 'chiya.jpg', 'A hammered brass cup of milk tea.', 'edit', { top: 964, stageScale: 0.5, steam: true }),
+  cut('raksi-glass', null, 'A small clear glass of clear raksi.', 'text', { top: 724, stageScale: 0.5 }),
+  cut('raksi-bottle', null, 'A plain corked glass bottle of clear raksi.', 'text', { top: 730, stageScale: 0.86 }),
+  { slug: 'gorkha-strong', original: 'gorkha.webp', isolated: 'food/gorkha-strong', hero: 'food/gorkha-strong-262.webp', thumbnail: 'food/gorkha-strong-200.webp', depthMap: null, video: null, model: null, focus: [50, 50], alt: 'A bottle of Gorkha Strong beer.', approval: 'owner-supplied', stageScale: 1,
+    note: 'Existing cut-out bottle, used as it is so its label stays exactly as supplied. Low resolution (900 px tall): replace with a photograph of the real bottle.' },
+  { slug: 'tuborg', original: 'tuborg.webp', isolated: 'food/tuborg', hero: 'food/tuborg-246.webp', thumbnail: 'food/tuborg-200.webp', depthMap: null, video: null, model: null, focus: [50, 50], alt: 'A bottle of Tuborg beer.', approval: 'owner-supplied', stageScale: 1,
+    note: 'Existing cut-out bottle, used as it is so its label stays exactly as supplied. Low resolution (900 px tall): replace with a photograph of the real bottle.' },
+  cut('cola', null, 'A plain glass bottle of dark cola, cold, with no label.', 'text', { top: 410, stageScale: 0.86, unbranded: true }),
+  cut('fanta', null, 'A plain glass bottle of orange soda, cold, with no label.', 'text', { top: 409, stageScale: 0.86, unbranded: true }),
+  cut('sprite', null, 'A plain glass bottle of clear lemon-lime soda, cold, with no label.', 'text', { top: 411, stageScale: 0.86, unbranded: true }),
 ];
 export const foodAssets = (slug: string): FoodAssetSet | undefined => FOOD_ASSETS.find(a => a.slug === slug);
 export const APPROVAL_LABEL: Record<AssetApproval, string> = { 'provisional-generated': 'Provisional (generated)', 'owner-supplied': 'Sent by owner', approved: 'Approved photograph', missing: 'Missing' };

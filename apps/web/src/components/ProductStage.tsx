@@ -18,7 +18,7 @@ export function ProductStage({ item, size = 'lg' }: { item: MenuItem; size?: 'sm
   const rest = () => { ref.current?.style.setProperty('--rx', '0deg'); ref.current?.style.setProperty('--ry', '0deg'); };
   const cut = iso(item.slug, size === 'sm' ? '(min-width: 900px) 300px, 90vw' : '(min-width: 900px) 600px, 96vw');
   if (cut) return (
-    <div ref={ref} className={`stage stage-${size} stage-iso`} onPointerMove={size === 'lg' ? move : undefined} onPointerLeave={size === 'lg' ? rest : undefined}>
+    <div ref={ref} className={`stage stage-${size} stage-iso${cut.width < cut.height * 0.9 ? ' tall' : ''}`} onPointerMove={size === 'lg' ? move : undefined} onPointerLeave={size === 'lg' ? rest : undefined}>
       <span className="iso-shadow" />
       <img className="iso" {...cut} alt={foodAssets(item.slug)?.alt ?? `${item.name}: ${item.blurb}`} loading={size === 'lg' ? 'eager' : 'lazy'} fetchPriority={size === 'lg' ? 'high' : undefined} />
     </div>
