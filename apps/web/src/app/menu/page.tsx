@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { CATEGORIES, MENU } from '@dhaulagiri/core';
 import { Marquee } from '@/components/Marquee';
 import { MenuBook } from '@/components/MenuBook';
+import { Offers } from '@/components/Offers';
 import { DrinkStage, ThaliStage } from '@/components/FoodStage';
 import { ProductStage } from '@/components/ProductStage';
 import { Price } from '@/components/Price';
@@ -22,6 +23,7 @@ export default function MenuPage() {
     <>
     <ThaliStage as="h1" kicker="Signature thali" title={<>Pure Thakali, the way we eat it.</>} lede="Thali first. It is what we are known for, and what we eat ourselves." />
     <div className="page after-stage">
+      <Offers />
       <Marquee items={[{ text: 'Pure Thakali' }, { text: 'शुद्ध थकाली खाना', ne: true }, { text: 'Cooked by our family' }, { text: 'आफ्नै घर जस्तो', ne: true }, { text: 'Prithvi Chowk, Pokhara' }, { text: 'एक्लै नआउनुहोस्', ne: true }]} />
       <ul className="strip" tabIndex={0} aria-label="Photos from the hotel">
         {GALLERY.map(g => <li key={g.src}><img {...pic(g.src, '(min-width: 760px) 420px, 62vw')} alt={g.alt} loading="lazy" /></li>)}

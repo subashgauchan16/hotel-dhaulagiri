@@ -159,3 +159,34 @@
 
 /* bottles, glasses and cups on cards and dish pages stand on a smaller shadow */
 .stage-iso.tall .iso-shadow { left: 32%; right: 32%; bottom: 6%; height: 9%; }
+
+/* ---- meal deals: one price, the true total beside it, the saving in rupees. Nothing that hurries anyone. ---- */
+.deals { padding: var(--s6) 0 var(--s5); display: grid; gap: var(--s4); }
+.deals-head { display: grid; gap: 8px; }
+.deals-head h2, .deals-head h3 { font-size: clamp(30px, 4.2vw, 52px); max-width: 16ch; }
+.deals-head p:last-child { max-width: 46ch; color: var(--h-ink); }
+.deals-grid { display: grid; gap: var(--s3); }
+.deal { display: grid; grid-template-rows: auto 1fr; background: var(--h-white); border-radius: 6px; overflow: hidden; box-shadow: var(--h-shadow-card); }
+.deal-art { height: 168px; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 14px 18px; background: linear-gradient(165deg, #1B4332, #10291F); }
+.deal-art img { width: auto; height: 62%; max-width: 62%; object-fit: contain; filter: drop-shadow(0 12px 10px rgba(0,0,0,.45)); margin-inline: -4%; }
+.deal-art img.tall { height: 92%; margin-inline: 2%; align-self: flex-end; }
+.deal-art img:first-child:not(.tall) { height: 84%; max-width: 70%; }
+.deal-body { display: grid; gap: 10px; align-content: start; padding: 18px 20px 20px; }
+.deal-body > .np { color: var(--h-crimson); font-size: 15px; font-weight: 600; }
+.deal-body h3 { font: 500 26px/1.1 var(--hf-display); letter-spacing: -.01em; }
+.deal-line { color: var(--h-ink); font-size: 15px; line-height: 1.45; }
+.deal-choice { display: grid; gap: 6px; }
+.deal-choice > span:first-child { font: 500 12px/1 var(--hf-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--h-mute); }
+.deal-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.deal-opts button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 40px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid rgba(34,35,33,.3); border-radius: 6px; font: 500 14px/1 var(--hf-ui); transition: background var(--h-fast), color var(--h-fast), border-color var(--h-fast); }
+.deal-opts button:hover { border-color: var(--h-forest); }
+.deal-opts button[aria-pressed="true"] { background: var(--h-forest); color: var(--h-white); border-color: var(--h-forest); }
+.deal-opts button:focus-visible { outline: 2px solid var(--h-crimson); outline-offset: 2px; }
+.deal-price { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.deal-price strong { font: 500 40px/1 var(--hf-display); letter-spacing: -.02em; color: var(--h-crimson); font-variant-numeric: tabular-nums; }
+.deal-sum { font-size: 14px; line-height: 1.45; color: var(--h-ink); } .deal-sum b { font-weight: 600; color: var(--h-forest); }
+.deals-how { display: grid; gap: var(--s2); align-items: center; justify-items: start; padding-top: var(--s3); border-top: 1px solid rgba(34,35,33,.16); }
+.deals-how p { font-size: 14px; line-height: 1.55; color: var(--h-ink); max-width: 78ch; }
+@media (min-width: 760px) { .deals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deals-how { grid-template-columns: 1fr auto; } }
+@media (min-width: 1080px) { .deals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hm-deals { padding: 0; } .hm-deals .deals { padding-top: var(--s7); }

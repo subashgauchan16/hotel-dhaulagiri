@@ -5,7 +5,7 @@ export const DEMO_TODAY = '2026-12-12';
 export const DEMO_ORDERS: Order[] = [
   { id: 'O-1041', mode: 'dine-in', table: 'Cabin 1', lines: [{ slug: 'mutton-thali', qty: 4 }, { slug: 'gorkha-strong', qty: 2 }], status: 'cooking', placedAt: '12:42' },
   { id: 'O-1042', mode: 'dine-in', table: 'T3', lines: [{ slug: 'veg-thali', qty: 2 }], status: 'new', placedAt: '12:51' },
-  { id: 'O-1043', mode: 'takeaway', lines: [{ slug: 'chicken-chilli', qty: 1 }, { slug: 'momo', qty: 2 }], status: 'ready', placedAt: '12:30', customer: 'Demo Guest' },
+  { id: 'O-1043', mode: 'takeaway', lines: [{ slug: 'chicken-chilli', qty: 1 }, { slug: 'chicken-momo', qty: 2 }], status: 'ready', placedAt: '12:30', customer: 'Demo Guest' },
   { id: 'O-1040', mode: 'dine-in', table: 'T1', lines: [{ slug: 'chicken-thali', qty: 3 }, { slug: 'tuborg', qty: 3 }], status: 'served', placedAt: '12:10' },
   { id: 'O-1039', mode: 'dine-in', table: 'T5', lines: [{ slug: 'chicken-thali', qty: 2 }], status: 'paid', placedAt: '11:48' },
 ];

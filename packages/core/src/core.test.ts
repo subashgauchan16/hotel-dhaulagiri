@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatMoney, nightsBetween, quote, validateBooking, tierFor, nextTier, services, MENU, ALL_ROOMS, roomTypeOf, thaliTotal, thaliNote, THALI_EXTRAS, validateTable, tablesFor, tableMessage, REWARDS, DEMO_MEMBER, rewardState, journeyFraction, journeyMessage, withVisits } from './index.ts';
+import { OFFERS, offerQuote, offerFrom, offerDefaults, formatMoney, nightsBetween, quote, validateBooking, tierFor, nextTier, services, MENU, ALL_ROOMS, roomTypeOf, thaliTotal, thaliNote, THALI_EXTRAS, validateTable, tablesFor, tableMessage, REWARDS, DEMO_MEMBER, rewardState, journeyFraction, journeyMessage, withVisits } from './index.ts';
 
 test('money formats NPR whole and GBP to pence', () => {
   assert.equal(formatMoney(300), 'Rs 300');
@@ -69,4 +69,26 @@ test('rewards are redeemed, available or locked by stamps, and the journey follo
   assert.equal(withVisits(DEMO_MEMBER, 2).tier, 'pahuna');
   assert.match(journeyMessage(7), /8 more visits and you are Pariwar/);
   assert.match(journeyMessage(15), /You are family/);
+});
+
+test('the prices the owner gave on 14 December are on the menu', () => {
+  const p = (s: string) => MENU.find(m => m.slug === s)!;
+  const given: Record<string, number> = { 'chicken-chilli': 350, 'chicken-momo': 120, 'veg-momo': 110, 'fried-chicken': 280, 'french-fries': 290, 'ramen-noodles': 180, 'ramen-meat': 140, 'ramen-egg': 120,
+    'sadheko-bhatmas': 150, cola: 80, fanta: 80, sprite: 80, 'raksi-glass': 110, 'raksi-bottle': 200 };
+  for (const [slug, npr] of Object.entries(given)) { assert.equal(p(slug).priceNpr, npr, slug); assert.equal(p(slug).priceStatus, 'confirmed', slug); }
+  assert.equal(new Set(MENU.map(m => m.slug)).size, MENU.length);
+});
+test('a meal deal is the true total of its items minus its saving, and never invents a higher price', () => {
+  const by = (id: string) => OFFERS.find(o => o.id === id)!;
+  assert.deepEqual(offerQuote(by('thali-drink'), ['chicken-thali', 'cola']), { regularNpr: 530, dealNpr: 499, savingNpr: 31 });
+  assert.deepEqual(offerQuote(by('momo-drink'), ['veg-momo', 'sprite']), { regularNpr: 190, dealNpr: 169, savingNpr: 21 });
+  assert.deepEqual(offerQuote(by('share-two'), ['fried-chicken', 'french-fries', 'cola', 'fanta']), { regularNpr: 730, dealNpr: 649, savingNpr: 81 });
+  assert.equal(offerFrom(by('thali-drink')), 349);
+  assert.equal(offerQuote(by('thali-drink'), ['chicken-thali', 'gorkha-strong']), null);
+  assert.equal(offerQuote(by('thali-drink'), ['chicken-thali']), null);
+  for (const o of OFFERS) {
+    const q = offerQuote(o, offerDefaults(o))!;
+    assert.ok(q && q.dealNpr < q.regularNpr && q.dealNpr > 0 && q.regularNpr - q.dealNpr === q.savingNpr, o.id);
+    for (const c of o.choices) for (const s of c.options) assert.equal(MENU.find(m => m.slug === s)?.priceStatus, 'confirmed', s);
+  }
 });

@@ -42,9 +42,9 @@ With reduced motion switched on, the plate simply sits on the table and changes 
 | Chicken Chilli | 350 | `chilli.jpg` | yes | no | Provisional: made from the existing picture |
 | Fried Chicken | 280 | none | yes | no | Provisional: generated from a description |
 | French Fries | 290 | none | yes | no | Provisional: generated from a description |
-| Ramen Noodles | 180 | none | yes | no | Provisional: generated from a description |
+| Ramen Noodles (meat and egg 180, meat 140, egg 120) | see left | none | one shared picture | no | Provisional: generated; shows neither meat nor egg |
 | Sadheko Bhatmas | 150 | none | yes | no | Provisional: generated from a description |
-| Momo | 250 (sample) | none | no | no | No picture; not confirmed as served; nothing generated |
+| Momo (chicken 120, veg 110) | see left | none | one shared picture | no | Provisional: generated from a description |
 | Chiya | 50 (sample) | `chiya.jpg` (AI, made earlier) | yes | drinks | Provisional: made from the existing picture |
 | Local Raksi, glass | 110 | none | yes | drinks | Provisional: generated from a description |
 | Local Raksi, bottle | 200 | none | yes | drinks | Provisional: generated from a description |
@@ -73,7 +73,7 @@ Masters: `assets/source/food/<slug>.webp`. Web copies at up to 200 / 400 / 800 /
   placeholders written for the site, not the kitchen's own words. Ramen is marked "ask our staff" for meat and egg.
 - "Sadheko bhatta" was entered as **Sadheko Bhatmas** (spiced roasted soybeans). Change the name if the family
   writes it differently.
-- Nothing was generated for momo.
+- Momo: one generated picture is used for both veg and chicken.
 - Every generated picture is marked `provisional-generated` in `packages/core/src/data/food-assets.ts` and in the
   dashboard's Media library.
 
@@ -117,7 +117,6 @@ scrolled to. Not measured: real phones, the deployed site, frame rate during a t
 
 ## Not done
 
-- Momo: no picture, and the hotel has not confirmed it.
 - Layered build-your-thali (rice, dal, vegetables, meat, pickles as separate pieces). That needs each component
   photographed or generated on its own; today the whole plate changes and extras appear as chips.
 - Floating ingredients, short dish films, depth maps, true 3D models.

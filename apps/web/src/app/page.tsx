@@ -5,6 +5,7 @@ import { Price } from '@/components/Price';
 import { Reveal } from '@/components/Reveal';
 import { SlotImage } from '@/components/SlotImage';
 import { ThaliStage } from '@/components/FoodStage';
+import { Offers } from '@/components/Offers';
 import { ThakaliFlag } from '@/components/ThakaliFlag';
 import { MembershipCard } from '@/components/rewards/MembershipCard';
 import './rewards/rewards.css';
@@ -29,7 +30,9 @@ export default function Home() {
         <DhakaBand />
       </section>
 
-<ThaliStage kicker="The Thakali table" title={<>Rice in the middle, and everything we cook around it.</>} lede="A thali comes whole. Add chicken or mutton, or keep it to vegetables: nothing is missing either way." />
+      <ThaliStage kicker="The Thakali table" title={<>Rice in the middle, and everything we cook around it.</>} lede="A thali comes whole. Add chicken or mutton, or keep it to vegetables: nothing is missing either way." />
+
+      <div className="hm-deals"><div className="hm-in"><Offers /></div></div>
 
       <Reveal as="section" className="hm-sig" labelledBy="sig-h">
         <div className="hm-in hm-sig-head"><div><p className="eyebrow">Food and drinks</p><h2 id="sig-h">And to go with it.</h2></div><Link className="pill" href="/menu">Everything we serve</Link></div>

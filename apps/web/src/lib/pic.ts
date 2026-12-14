@@ -16,6 +16,12 @@ export function pic(file: string | null | undefined, sizes = '100vw'): { src: st
 }
 
 import food from './food-manifest.json';
+import { foodAssets } from '@dhaulagiri/core';
+
+/** The picture an item uses: its own, or one it shares (veg and chicken momo use the same one). */
+export const isoKey = (slug: string) => foodAssets(slug)?.isolated?.replace('food/', '') ?? slug;
+/** The small picture for pickers and lists. */
+export const isoThumb = (slug: string) => `/media/food/${isoKey(slug)}-200.webp`;
 
 const F = food as Record<string, { widths: number[]; w: number; h: number }>;
 
@@ -25,8 +31,8 @@ const F = food as Record<string, { widths: number[]; w: number; h: number }>;
  * Width and height are the picture's own, so the browser holds its space before it loads.
  */
 export function iso(slug: string, sizes = '100vw'): { src: string; srcSet: string; sizes: string; width: number; height: number } | null {
-  const m = F[slug];
+  const key = isoKey(slug); const m = F[key];
   if (!m) return null;
   const mid = m.widths.includes(800) ? 800 : m.widths[m.widths.length - 1];
-  return { src: `/media/food/${slug}-${mid}.webp`, srcSet: m.widths.map(w => `/media/food/${slug}-${w}.webp ${w}w`).join(', '), sizes, width: m.w, height: m.h };
+  return { src: `/media/food/${key}-${mid}.webp`, srcSet: m.widths.map(w => `/media/food/${key}-${w}.webp ${w}w`).join(', '), sizes, width: m.w, height: m.h };
 }

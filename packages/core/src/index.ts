@@ -14,3 +14,4 @@ export * from './data/builder.ts';
 export * from './data/tables.ts';
 export * from './data/media.ts';
 export * from './data/food-assets.ts';
+export * from './data/offers.ts';

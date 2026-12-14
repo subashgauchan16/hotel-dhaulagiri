@@ -11,7 +11,8 @@ export interface FoodAssetSet {
   slug: string;
   /** The original picture the others were derived from. */
   original: string | null;
-  /** Cut-out on a transparent background, the plate's or bottle's own edge as the outline. Base name: sizes are added by the build. */
+  /** Cut-out on a transparent background, the plate's or bottle's own edge as the outline. Base name: sizes are added by the build.
+   *  Two items may share one picture (veg and chicken momo look the same from outside). */
   isolated: string | null;
   /** Largest picture for the showcase. */
   hero: string | null;
@@ -42,13 +43,14 @@ const thali = (slug: string, original: string, alt: string, what: string): FoodA
 });
 
 /** A cut-out made in this project. 'edit': made from an existing picture, keeping the dish. 'text': generated from a written description, with no source photograph. */
-const cut = (slug: string, original: string | null, alt: string, made: 'edit' | 'text', extra: { stageScale?: number; steam?: boolean; unbranded?: boolean; top?: number } = {}): FoodAssetSet => ({
-  slug, original, isolated: `food/${slug}`, hero: `food/${slug}-${extra.top ?? 1400}.webp`, thumbnail: `food/${slug}-200.webp`, depthMap: null, video: null, model: null, focus: [50, 52], alt,
+const cut = (slug: string, original: string | null, alt: string, made: 'edit' | 'text', extra: { stageScale?: number; steam?: boolean; unbranded?: boolean; top?: number; picture?: string } = {}): FoodAssetSet => ({
+  slug, original, isolated: `food/${extra.picture ?? slug}`, hero: `food/${extra.picture ?? slug}-${extra.top ?? 1400}.webp`, thumbnail: `food/${extra.picture ?? slug}-200.webp`, depthMap: null, video: null, model: null, focus: [50, 52], alt,
   approval: 'provisional-generated', ...(extra.stageScale ? { stageScale: extra.stageScale } : {}), ...(extra.steam ? { steam: true } : {}),
   note: (made === 'edit'
     ? 'Background removed with AI from the existing picture; the dish and its arrangement were kept.'
     : 'Generated with AI from a written description at the owner\'s request. There is no source photograph, so the plating, vessel and portion are a guess.')
     + (extra.unbranded ? ' Shown as a plain unlabelled bottle on purpose: brand labels were not generated.' : '')
+    + (extra.picture ? ' Shares one picture with the other kinds of this dish, so it does not show what is different about this one.' : '')
     + ' Replace with a cut-out of the real item.',
 });
 
@@ -57,11 +59,13 @@ export const FOOD_ASSETS: FoodAssetSet[] = [
   thali('mutton-thali', 'thali-mutton.jpg', 'Mutton Thakali thali on a steel plate: rice in the middle, dark mutton curry, dal, vegetables, greens, papad, salad and pickles around it.', ''),
   thali('veg-thali', 'thali-veg.jpg', 'Veg Thakali thali on a steel plate: rice in the middle, potato curry, dal, vegetables, greens, papad, salad and pickles around it.', ''),
   cut('chicken-chilli', 'chilli.jpg', 'Chicken chilli on a speckled ceramic plate: glazed fried chicken with red and green peppers, onion and green chilli.', 'edit'),
-  { slug: 'momo', original: null, isolated: null, hero: null, thumbnail: null, depthMap: null, video: null, model: null, focus: [50, 50], alt: '', approval: 'missing',
-    note: 'No picture exists and the hotel has not confirmed it serves momo. Nothing was generated.' },
+  cut('chicken-momo', null, 'Steamed momo dumplings in a ring on a steel plate with a bowl of tomato achar.', 'text', { picture: 'momo' }),
+  cut('veg-momo', null, 'Steamed momo dumplings in a ring on a steel plate with a bowl of tomato achar.', 'text', { picture: 'momo' }),
   cut('fried-chicken', null, 'Crisp golden fried chicken pieces on a steel plate with rings of raw onion.', 'text'),
   cut('french-fries', null, 'A pile of golden french fries on a steel plate.', 'text'),
   cut('ramen-noodles', null, 'A cream bowl of wavy noodles in golden broth with spring onion, carrot and cabbage.', 'text', { steam: true }),
+  cut('ramen-meat', null, 'A cream bowl of wavy noodles in golden broth with spring onion, carrot and cabbage.', 'text', { steam: true, picture: 'ramen-noodles' }),
+  cut('ramen-egg', null, 'A cream bowl of wavy noodles in golden broth with spring onion, carrot and cabbage.', 'text', { steam: true, picture: 'ramen-noodles' }),
   cut('sadheko-bhatmas', null, 'Roasted soybeans tossed with red onion, green chilli and coriander in a small steel bowl.', 'text'),
   cut('milk-tea', 'chiya.jpg', 'A hammered brass cup of milk tea.', 'edit', { top: 964, stageScale: 0.5, steam: true }),
   cut('raksi-glass', null, 'A small clear glass of clear raksi.', 'text', { top: 724, stageScale: 0.5 }),

@@ -18,8 +18,8 @@ export interface MenuItem {
   priceStatus: Provenance;
   /** Whether the hotel has confirmed it serves this item. */
   listing: Provenance;
-  /** 'ask' means the kitchen has not yet said whether the dish contains meat. */
-  diet: 'veg' | 'non-veg' | 'drink' | 'ask';
+  /** 'egg': egg but no meat. 'ask': the kitchen has not yet said whether the dish contains meat. */
+  diet: 'veg' | 'egg' | 'non-veg' | 'drink' | 'ask';
   /** Photo in assets/media, or null when a production photo is still needed. */
   image: string | null;
   /** Cut-out image with transparency (bottles), shown floating. */

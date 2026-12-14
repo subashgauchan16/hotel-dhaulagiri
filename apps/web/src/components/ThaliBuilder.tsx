@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { THALI_BASES, THALI_EXTRAS, thaliNote, thaliTotal, type ExtraPicks } from '@dhaulagiri/core';
 import { useCurrency } from './Providers';
-import { iso } from '@/lib/pic';
+import { iso, isoThumb } from '@/lib/pic';
 import '../app/food.css';
 
 /** Pick a thali, add extras, see the plate fill and the total add up. Makes a note; sends nothing. */
@@ -37,7 +37,7 @@ export function ThaliBuilder() {
           <div className="bases" role="group" aria-label="Thali">
             {THALI_BASES.map(t => (
               <button key={t.slug} type="button" className="base" aria-pressed={t.slug === base} onClick={() => { setBase(t.slug); setNote(''); }}>
-                <img src={`/media/food/${t.slug}-200.webp`} alt="" loading="lazy" /><strong>{t.name.replace(' Thakali Thali', '')}</strong><span>{money(t.priceNpr)}</span>
+                <img src={isoThumb(t.slug)} alt="" loading="lazy" /><strong>{t.name.replace(' Thakali Thali', '')}</strong><span>{money(t.priceNpr)}</span>
               </button>))}
           </div>
         </div>

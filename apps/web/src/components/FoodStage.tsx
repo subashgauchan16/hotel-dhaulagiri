@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { MENU, foodAssets, type MenuItem } from '@dhaulagiri/core';
-import { iso } from '@/lib/pic';
+import { iso, isoThumb } from '@/lib/pic';
 import { DhakaBand, Motif } from './Heritage';
 import { Price } from './Price';
 import '../app/food.css';
@@ -151,7 +151,7 @@ export function FoodStage({ slugs, variant = 'plates', as: H = 'h2', kicker, tit
         <div className={`tpick${n > 4 ? ' many' : ''}`} role="group" aria-label={`Choose: ${label}`} onKeyDown={keys}>
           {DISHES.map((d, i) => { const t = iso(d.slug, '72px')!; return (
             <button key={d.slug} type="button" aria-pressed={i === active} onClick={() => go(i)}>
-              <span className="tpick-ph"><img src={`/media/food/${d.slug}-200.webp`} width={t.width} height={t.height} alt="" loading="lazy" decoding="async" /></span>
+              <span className="tpick-ph"><img src={isoThumb(d.slug)} width={t.width} height={t.height} alt="" loading="lazy" decoding="async" /></span>
               <strong>{short(d)}</strong><Price npr={d.priceNpr} status="confirmed" className="price xs" />
             </button>); })}
         </div>
