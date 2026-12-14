@@ -14,8 +14,8 @@ The story in `packages/core/src/data/story.ts` is a draft for the family to chec
 Not yet confirmed by the family: the Devanagari spelling of the greeting and all Nepali wording. The woman's dress was redrawn from a family photo of Thakali dress (black blouse, patterned shoulder-vest, bead necklaces, green waistband, black hip wrap, red dotted skirt); the man's is daura suruwal as the family asked. Still to confirm: whether the
 redrawn dress is right. The guides Didi and Dai are invented characters.
 
-The Thakali flag: no reliable picture or description was found online. The app's colours do not claim to be
-the flag. A flag image from the family is needed before it is used anywhere.
+The Thakali flag: no reliable picture or description was found online, so none was used until the owner
+supplied the flag image himself (see the section at the end).
 
 ## Thakali flag (added 14 December 2026)
 
