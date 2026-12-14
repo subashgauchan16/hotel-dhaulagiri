@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { STORY, STORY_GUIDES } from '@dhaulagiri/core';
+import { pic } from '@/lib/pic';
 
 export const metadata: Metadata = { title: 'Our story', description: 'Where Thakali food comes from: Thak Khola, the salt road and our family table in Pokhara, in English and Nepali.' };
 
@@ -15,7 +16,7 @@ export default function StoryPage() {
       <ol className="chapters">
         {STORY.map((c, i) => (
           <li key={c.id} className="chapter">
-            <img src={`/media/${c.image}`} alt={c.alt} loading={i === 0 ? 'eager' : 'lazy'} width={1000} height={747} />
+            <img {...pic(c.image, '(min-width: 900px) 560px, 100vw')} alt={c.alt} loading={i === 0 ? 'eager' : 'lazy'} width={1000} height={747} />
             <div className="chapter-copy">
               <p className="eyebrow gold">Chapter {i + 1} of {STORY.length}</p>
               <h2>{c.title.en}</h2>

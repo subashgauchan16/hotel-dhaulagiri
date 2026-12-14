@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 
 const NAV = [
   ['Today', [['/', 'Overview'], ['/orders', 'Orders and kitchen'], ['/rooms', 'Rooms'], ['/reservations', 'Reservations']]],
-  ['Manage', [['/menu', 'Menu and prices'], ['/inventory', 'Inventory'], ['/customers', 'Customers and rewards'], ['/staff', 'Staff roles']]],
+  ['Manage', [['/menu', 'Menu and prices'], ['/media', 'Media library'], ['/inventory', 'Inventory'], ['/customers', 'Customers and rewards'], ['/staff', 'Staff roles']]],
   ['Review', [['/analytics', 'Analytics']]],
 ] as const;
 

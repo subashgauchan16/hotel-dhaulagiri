@@ -2,6 +2,7 @@
 import { useId, useState } from 'react';
 import { services, type Reward, type RewardState } from '@dhaulagiri/core';
 import { RewardDetails } from './RewardDetails';
+import { pic } from '@/lib/pic';
 
 const STATUS = { redeemed: 'Enjoyed', available: 'Ready for you', locked: '' } as const;
 
@@ -21,7 +22,7 @@ export function RewardCard({ reward, state, stamps, index }: { reward: Reward; s
   return (
     <li className={`rcard is-${state.state}`} style={{ ['--d' as string]: `${index * 90}ms` }}>
       <div className="rcard-img">
-        {reward.image ? <img src={`/media/${reward.image}`} alt={reward.imageAlt ?? ''} loading="lazy" /> : <span className="rcard-noimg">Photo to come</span>}
+        {reward.image ? <img {...pic(reward.image, '160px')} alt={reward.imageAlt ?? ''} loading="lazy" /> : <span className="rcard-noimg">Photo to come</span>}
         <span className="rcard-need">{reward.stamps} visits</span>
         {state.state === 'redeemed' && <span className="rcard-stamp" aria-hidden="true"><b>Enjoyed</b><i lang="ne">धन्यवाद</i></span>}
       </div>

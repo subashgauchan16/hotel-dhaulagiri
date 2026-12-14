@@ -2,11 +2,8 @@
    Colours, fonts, the woven band, grain, shadows and timings come from @dhaulagiri/tokens as --h-* variables. */
 
 /* ---- the page as paper ---- */
-body:has(.rw) { background: var(--h-ivory); }
 .rw { --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px; --gutr: clamp(20px, 5vw, 72px);
-  color-scheme: light; position: relative; isolation: isolate; overflow-x: clip; background: var(--h-ivory); color: var(--h-charcoal);
-  font: 400 16px/1.6 var(--hf-ui); padding: calc(var(--navh) + 10px) var(--gutr) var(--s6); }
-.rw::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--h-grain); opacity: .22; mix-blend-mode: multiply; pointer-events: none; }
+  position: relative; overflow-x: clip; padding: var(--navh) var(--gutr) 0; }
 .rw > * { max-width: 1120px; margin-inline: auto; }
 .rw h1, .rw h2, .rw h3 { font-family: var(--hf-display); font-weight: 500; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance; font-optical-sizing: auto; }
 .rw h2 { font-size: clamp(28px, 3.6vw, 40px); }
@@ -19,28 +16,9 @@ body:has(.rw) { background: var(--h-ivory); }
 .rw-btn:hover { background: var(--h-forestDeep); } .rw-btn:active { transform: scale(.98); } .rw-btn:disabled { opacity: .6; cursor: default; }
 
 /* ---- woven band and ornament ---- */
-.hband { height: 14px; background: var(--h-band) repeat-x center / auto 100%; }
-.hband.v { height: auto; width: 14px; background: var(--h-band-v) repeat-y center / 100% auto; }
-.rw-top { position: absolute; left: 0; right: 0; top: var(--navh); max-width: none; height: 10px; }
+.hband { height: 22px; background: var(--h-wovenBlack) url(/media/dhaka-band.webp) repeat-x center / auto 100%; box-shadow: 0 6px 10px -7px rgba(23,23,20,.5); }
+.hband.v { height: auto; width: 14px; background: var(--h-wovenBlack) url(/media/dhaka-band-v.webp) repeat-y center / 100% auto; box-shadow: none; }
 .orn { display: block; color: var(--h-charcoal); }
-
-/* ---- site navigation, only while Rewards is open ---- */
-body:has(.rw) .nav { background: color-mix(in srgb, var(--h-ivory) 94%, transparent); color: var(--h-charcoal); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-body:has(.rw) .brand b { font: 500 21px/1 var(--hf-display); letter-spacing: -.01em; text-transform: none; }
-body:has(.rw) .brand small { font: 500 10px/1 var(--hf-ui); letter-spacing: .08em; text-transform: none; color: var(--h-mute); opacity: 1; }
-body:has(.rw) .links a { font: 500 13px/1 var(--hf-ui); letter-spacing: 0; text-transform: none; color: var(--h-ink); background: none; border-color: rgba(34,35,33,.16); }
-body:has(.rw) .links a[aria-current="page"] { background: var(--h-crimson); border-color: var(--h-crimson); color: var(--h-ivory); }
-body:has(.rw) .cur { background: none; color: var(--h-ink); border-color: rgba(34,35,33,.3); font: 500 12px/1 var(--hf-ui); letter-spacing: 0; text-transform: none; }
-body:has(.rw) .nav .pill { background: var(--h-forest); border-color: var(--h-forest); color: var(--h-ivory); font: 500 13px/1 var(--hf-ui); letter-spacing: 0; text-transform: none; border-radius: 6px; }
-@media (min-width: 900px) {
-  body:has(.rw) .links a { border-color: transparent; border-radius: 0; padding: 10px 2px; margin: 0 10px; }
-  body:has(.rw) .links a[aria-current="page"] { background: none; color: var(--h-crimson); border: 0; border-bottom: 2px solid var(--h-crimson); padding-bottom: 8px; }
-}
-
-/* ---- entrances ---- */
-.rv { opacity: 0; translate: 0 18px; transition: opacity var(--h-slow) var(--h-ease), translate var(--h-slow) var(--h-ease); }
-.rv.in { opacity: 1; translate: 0 0; }
-@keyframes rise { from { opacity: 0; translate: 0 16px; } }
 
 /* ---- hero ---- */
 .rw-hero { position: relative; padding: var(--s5) 0 var(--s3); min-height: clamp(300px, 50vw, 520px); display: flex; align-items: center; }
@@ -92,12 +70,12 @@ body:has(.rw) .nav .pill { background: var(--h-forest); border-color: var(--h-fo
 .mat-pahuna .mat-grain { opacity: .38; }
 .mat-pahuna .mat-weave { background: repeating-linear-gradient(0deg, rgba(34,35,33,.035) 0 1px, transparent 1px 4px); }
 .mat-pahuna .mat-mountain { mix-blend-mode: multiply; opacity: .5; }
-.mat-saathi { background: linear-gradient(150deg, #386A50, var(--h-forestDeep)); }
+.mat-saathi { background: linear-gradient(150deg, var(--h-forestSoft), var(--h-forestDeep)); }
 .mat-saathi .mat-weave { background: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.09) 0 1px, transparent 1px 3px); }
 .mat-saathi .mat-mountain, .mat-pariwar .mat-mountain { filter: invert(1) contrast(1.15); mix-blend-mode: screen; opacity: .62; }
 .mat-pariwar { background: linear-gradient(180deg, #A2323B 0, var(--h-crimsonDeep) 72%, var(--h-charcoal) 72%, #151614); }
 .mat-pariwar .mat-weave { background: repeating-linear-gradient(45deg, rgba(255,255,255,.055) 0 1px, transparent 1px 9px), repeating-linear-gradient(-45deg, rgba(0,0,0,.12) 0 1px, transparent 1px 9px); }
-.mat-pariwar::after { content: ""; position: absolute; left: 0; right: 0; top: 72%; height: 1.6cqw; translate: 0 -50%; background: var(--h-band) repeat-x center / auto 100%; z-index: 1; }
+.mat-pariwar::after { content: ""; position: absolute; left: 0; right: 0; top: 72%; height: 2cqw; translate: 0 -50%; background: url(/media/dhaka-trim.webp) repeat-x center / auto 100%; z-index: 1; }
 .mc-strip { position: absolute; left: 0; top: 0; bottom: 0; width: 9cqw !important; box-shadow: 1px 0 0 rgba(0,0,0,.25), 6px 0 10px -6px rgba(0,0,0,.4); }
 .mc-pariwar .mc-strip { width: 11cqw !important; }
 .mc-body { position: absolute; inset: 0; padding: 5.4cqw 5.6cqw 4.6cqw 14.6cqw; display: grid; align-content: space-between; color: var(--h-ivory); }
@@ -226,8 +204,11 @@ body:has(.rw) .nav .pill { background: var(--h-forest); border-color: var(--h-fo
 .rw-how li { counter-increment: how; display: grid; grid-template-columns: 40px 1fr; font-size: 15.5px; line-height: 1.55; color: var(--h-ink); }
 .rw-how li::before { content: counter(how); grid-row: span 2; font: 500 30px/1 var(--hf-display); color: var(--h-crimson); }
 .rw-how li b { display: block; font: 500 20px/1.3 var(--hf-display); color: var(--h-charcoal); }
-.rw-end { max-width: none !important; margin: var(--s4) calc(var(--gutr) * -1) var(--s3) !important; }
+.rw-end { display: none; }
 @media (min-width: 760px) { .rw-how ol { grid-template-columns: repeat(3, 1fr); gap: var(--s5); } }
 
 @media (prefers-reduced-motion: reduce) { .rv, .rv .rcard { opacity: 1; translate: none; } .ms-path i { transform: scaleY(var(--seg)); } .cele-fall { display: none; } }
 @media (prefers-reduced-motion: reduce) and (min-width: 760px) { .ms-path i { transform: scaleX(var(--seg)); } }
+
+/* holds the room the card and the visit counter will take, so nothing jumps when they arrive */
+.rw-wait { display: grid; place-items: center; min-height: 620px; } @media (min-width: 860px) { .rw-wait { min-height: 520px; } }

@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { THALI_BASES, THALI_EXTRAS, thaliNote, thaliTotal, type ExtraPicks } from '@dhaulagiri/core';
 import { useCurrency } from './Providers';
+import { pic } from '@/lib/pic';
 
 /** Pick a thali, add extras, see the plate fill and the total add up. Makes a note; sends nothing. */
 export function ThaliBuilder() {
@@ -18,7 +19,7 @@ export function ThaliBuilder() {
     <div className="builder">
       <div className="plate-wrap">
         <div className="plate" role="img" aria-label={`${b.name}${chosen.length ? ' with ' + chosen.map(e => e.name.toLowerCase()).join(', ') : ''}`}>
-          <img key={b.slug} src={`/media/${b.image}`} alt="" />
+          <img key={b.slug} {...pic(b.image, '(min-width: 900px) 420px, 70vw')} alt="" />
           {THALI_EXTRAS.map((e, i) => {
             const a = (-90 + i * (360 / THALI_EXTRAS.length)) * Math.PI / 180;
             const n = picks[e.id] ?? 0;
@@ -35,7 +36,7 @@ export function ThaliBuilder() {
           <div className="bases" role="group" aria-label="Thali">
             {THALI_BASES.map(t => (
               <button key={t.slug} type="button" className="base" aria-pressed={t.slug === base} onClick={() => { setBase(t.slug); setNote(''); }}>
-                <img src={`/media/${t.image}`} alt="" /><strong>{t.name.replace(' Thakali Thali', '')}</strong><span>{money(t.priceNpr)}</span>
+                <img {...pic(t.image, '120px')} alt="" /><strong>{t.name.replace(' Thakali Thali', '')}</strong><span>{money(t.priceNpr)}</span>
               </button>))}
           </div>
         </div>

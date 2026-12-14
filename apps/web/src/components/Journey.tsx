@@ -1,8 +1,10 @@
 'use client';
+import '../app/journey.css';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ADVERT_CAPTIONS, ADVERT_DESCRIPTION, GREETING, MENU, captionAt, t } from '@dhaulagiri/core';
 import { Price } from './Price';
+import { pic } from '@/lib/pic';
 
 /** Film clips that play when moving between the first three scenes. */
 const CLIPS: Record<string, { id: string; rate: number }> = {
@@ -65,7 +67,7 @@ export function Journey() {
       ))}
 
       <section className={scene(0)} aria-label="Arrive" aria-hidden={at !== 0}>
-        <img className="bg" src="/media/street.jpg" alt="Hotel Dhaulagiri at dusk: a three-storey grey brick building with red roof bands, a lit blue signboard and an open, glowing doorway." />
+        <img className="bg" {...pic('street.jpg')} alt="Hotel Dhaulagiri at dusk: a three-storey grey brick building with red roof bands, a lit blue signboard and an open, glowing doorway." />
         <div className="shade" />
         <div className="copy">
           <p className="np rise gold" lang="ne">{GREETING.devanagari} · नमस्ते · {t('welcome', 'ne')}</p>
@@ -76,7 +78,7 @@ export function Journey() {
       </section>
 
       <section className={scene(1)} aria-label="Inside" aria-hidden={at !== 1}>
-        <img className="bg" src="/media/room.jpg" alt="The dining room at night: wooden benches and tables, black wallpaper with gold flowers, oil lamps on the tables." />
+        <img className="bg" {...pic('room.jpg')} alt="The dining room at night: wooden benches and tables, black wallpaper with gold flowers, oil lamps on the tables." />
         <div className="shade" />
         <div className="copy">
           <p className="np rise gold" lang="ne">{t('likeHome', 'ne')}</p>
@@ -87,7 +89,7 @@ export function Journey() {
       </section>
 
       <section className={scene(2)} aria-label="The table" aria-hidden={at !== 2}>
-        <img className="bg" src="/media/plate.jpg" alt="A Thakali thali on a wooden table with a brass oil lamp behind." />
+        <img className="bg" {...pic('plate.jpg')} alt="A Thakali thali on a wooden table with a brass oil lamp behind." />
         <div className="shade" />
         <div className="copy">
           <p className="np rise gold" lang="ne">{t('eaten', 'ne')}</p>
@@ -98,7 +100,7 @@ export function Journey() {
 
       <section className={scene(3, 'dish')} style={{ ['--accent' as string]: active.accent }} aria-label="The thalis" aria-hidden={at !== 3}>
         <div className="dish-head"><div className="word" aria-hidden="true">{active.name.split(' ')[0]}</div><p className="np" lang="ne">{active.nameNe}</p></div>
-        <div className="frame">{thalis.map((m, i) => <img key={m.slug} className={`shot ${i === thali ? 'on' : ''}`} src={`/media/${m.image}`} alt={i === thali ? `${m.name}: ${m.blurb}` : ''} />)}</div>
+        <div className="frame">{thalis.map((m, i) => <img key={m.slug} className={`shot ${i === thali ? 'on' : ''}`} {...pic(m.image, '(min-width: 900px) 520px, 90vw')} alt={i === thali ? `${m.name}: ${m.blurb}` : ''} />)}</div>
         <div className="dish-info">
           <div className="tabs" role="tablist" aria-label="Thali">{thalis.map((m, i) => <button key={m.slug} role="tab" aria-selected={i === thali} onClick={() => setThali(i)}>{m.name.split(' ')[0]}</button>)}</div>
           <Price npr={active.priceNpr} />
@@ -107,7 +109,7 @@ export function Journey() {
       </section>
 
       <section className={scene(4, 'cabin')} aria-label="Our family" aria-hidden={at !== 4}>
-        <img className="bg dim" src="/media/cabin-friends.jpg" alt="Friends sharing thalis in the booth seating beside reception." />
+        <img className="bg dim" {...pic('cabin-friends.jpg')} alt="Friends sharing thalis in the booth seating beside reception." />
         <div className="cabin-in">
           <div className="tv rise">
             <video ref={adRef} src="/media/ad.mp4" poster="/media/ad.jpg" muted={!sound} playsInline loop preload="metadata"
@@ -122,7 +124,7 @@ export function Journey() {
       </section>
 
       <section className={scene(5)} aria-label="Stay" aria-hidden={at !== 5}>
-        <img className="bg dim" src="/media/street.jpg" alt="" />
+        <img className="bg dim" {...pic('street.jpg')} alt="" loading="lazy" />
         <div className="shade" />
         <div className="copy">
           <p className="np rise gold" lang="ne">यहीँ बास बस्नुहोस्।</p>

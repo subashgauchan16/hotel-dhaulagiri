@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AMENITIES, FLOORS, HOTEL, ROOM_TYPES, bookingMessage, quote, roomTypeOf, services, type BookingRequest, type RoomTypeId } from '@dhaulagiri/core';
 import { useCurrency } from './Providers';
+import { pic } from '@/lib/pic';
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
@@ -35,7 +36,7 @@ export function BookingForm() {
       <div className="types" role="group" aria-label="Room size">
         {ROOM_TYPES.map(rt => (
           <button key={rt.id} type="button" className="type" aria-pressed={rt.id === type} onClick={() => { setType(rt.id); if (room && roomTypeOf(room)?.id !== rt.id) setRoom(null); }}>
-            <img src={`/media/${rt.image}`} alt={`${rt.name} room with ${rt.beds} bed${rt.beds > 1 ? 's' : ''}, pale blue walls and an attached bathroom.`} loading="lazy" />
+            <img {...pic(rt.image, '(min-width: 760px) 320px, 70vw')} alt={`${rt.name} room with ${rt.beds} bed${rt.beds > 1 ? 's' : ''}, pale blue walls and an attached bathroom.`} loading="lazy" />
             <span className="type-body"><strong>{rt.name}</strong><span lang="ne" className="np">{rt.nameNe}</span>
               <small>{rt.beds} bed{rt.beds > 1 ? 's' : ''} · sleeps {rt.sleeps} · {rt.rooms.length} rooms</small>
               <span className="price sm">{money(rt.priceNpr)} <i>a night</i> <span className="tag">Sample price</span></span></span>

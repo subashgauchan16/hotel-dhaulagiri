@@ -4,3 +4,4 @@ node_modules
 dist
 apps/web/public/media
 *.tsbuildinfo
+apps/dashboard/public/media

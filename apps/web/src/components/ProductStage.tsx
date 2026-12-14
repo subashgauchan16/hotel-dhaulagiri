@@ -1,6 +1,7 @@
 'use client';
 import { useRef } from 'react';
 import type { MenuItem } from '@dhaulagiri/core';
+import { pic } from '@/lib/pic';
 
 /**
  * Presents a dish. Today every dish is a photograph that floats and leans with the pointer.
@@ -17,7 +18,7 @@ export function ProductStage({ item, size = 'lg' }: { item: MenuItem; size?: 'sm
   return (
     <div ref={ref} className={`stage stage-${size}`} style={{ ['--accent' as string]: item.accent }} onPointerMove={move} onPointerLeave={rest}>
       {item.image
-        ? <img className={item.cutout ? 'stage-cutout' : 'stage-photo'} src={`/media/${item.image}`} alt={`${item.name}: ${item.blurb}`} loading="lazy" />
+        ? <img className={item.cutout ? 'stage-cutout' : 'stage-photo'} {...pic(item.image, '(min-width: 900px) 420px, 100vw')} alt={`${item.name}: ${item.blurb}`} loading="lazy" />
         : <div className="stage-missing" role="img" aria-label={`No photo of ${item.name} yet`}><span>Photo needed</span><small>{item.name}</small></div>}
       <span className="stage-note">{item.image ? 'Photograph' : 'Placeholder'} · no 3D model yet</span>
     </div>

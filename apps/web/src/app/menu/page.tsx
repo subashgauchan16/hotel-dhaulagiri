@@ -5,6 +5,7 @@ import { Marquee } from '@/components/Marquee';
 import { MenuBook } from '@/components/MenuBook';
 import { ProductStage } from '@/components/ProductStage';
 import { Price } from '@/components/Price';
+import { pic } from '@/lib/pic';
 
 export const metadata: Metadata = { title: 'Menu' };
 
@@ -29,13 +30,13 @@ export default function MenuPage() {
           <div className="row"><Link className="pill fill" href="/build">Build your thali</Link><Link className="pill" href="/table">Book a table</Link></div>
         </div>
         <Link className="mhero-dish" href={`/menu/${sig.slug}`} aria-label={`${sig.name}, our signature`}>
-          <img src={`/media/${sig.image}`} alt="A mutton Thakali thali: rice in the middle, ringed by dal, curries, greens, pickles and papad." />
+          <img {...pic(sig.image, '(min-width: 900px) 560px, 100vw')} fetchPriority="high" alt="A mutton Thakali thali: rice in the middle, ringed by dal, curries, greens, pickles and papad." />
           <span className="mhero-tag"><small>What we are known for</small><strong>{sig.name}</strong><Price npr={sig.priceNpr} className="price sm" /></span>
         </Link>
       </section>
       <Marquee items={[{ text: 'Pure Thakali' }, { text: 'शुद्ध थकाली खाना', ne: true }, { text: 'Cooked by our family' }, { text: 'आफ्नै घर जस्तो', ne: true }, { text: 'Prithvi Chowk, Pokhara' }, { text: 'एक्लै नआउनुहोस्', ne: true }]} />
-      <ul className="strip" aria-label="Photos from the hotel">
-        {GALLERY.map(g => <li key={g.src}><img src={`/media/${g.src}`} alt={g.alt} loading="lazy" /></li>)}
+      <ul className="strip" tabIndex={0} aria-label="Photos from the hotel">
+        {GALLERY.map(g => <li key={g.src}><img {...pic(g.src, '(min-width: 760px) 420px, 62vw')} alt={g.alt} loading="lazy" /></li>)}
       </ul>
       <MenuBook />
       <h2 className="all-dishes">Every dish, with photos</h2>

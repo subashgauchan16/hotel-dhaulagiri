@@ -64,8 +64,18 @@ export function dhakaTile(a: string = color.gold, b: string = color.rose): strin
  * that any of them stands for a clan, and no tier is tied to one.
  */
 export const heritage = {
-  crimson: '#992D35', crimsonDeep: '#7A2029', forest: '#315C46', forestDeep: '#234433',
-  ivory: '#F2EDE1', paper: '#F7F3EA', ivoryDeep: '#E6DECD', charcoal: '#222321', ink: '#3A3B38', mute: '#6B6A63',
+  crimson: '#992D35', crimsonDeep: '#7A2029',
+  /** Deep forest green: membership, navigation and premium surfaces. */
+  forest: '#163B2B', forestDeep: '#0F2A1F', forestSoft: '#2C5A44',
+  /** Warm ivory: primary backgrounds. */
+  ivory: '#F5EFE3',
+  /** Natural parchment: secondary surfaces. */
+  parchment: '#E9DFCD', ivoryDeep: '#E9DFCD',
+  /** Traditional white: contrast and textile highlights. */
+  white: '#F9F5EB', paper: '#F9F5EB',
+  charcoal: '#222321', wovenBlack: '#171714', ink: '#3A3B38', mute: '#66655E',
+  /** Muted earth: secondary natural accents. */
+  earth: '#9A8065',
 } as const;
 export const heritageFont = {
   display: `"Fraunces", "Cormorant Garamond", Georgia, serif`,
@@ -106,5 +116,19 @@ export function heritageBand(vertical = false): string {
 }
 /** Fine paper grain, tiled. */
 export const paperGrain = uri(`<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter><rect width="220" height="220" filter="url(#n)" opacity=".5"/></svg>`);
-/** Scoped CSS custom properties for the Rewards experience. */
+/**
+ * The woven Dhaka band as photographic fabric, in three levels. Files live in assets/media.
+ * They are cut from a generated reference and are PROVISIONAL until a real Dhaka cloth is photographed;
+ * replacing these files (same names, seamless left-to-right) changes the band everywhere.
+ */
+export const dhaka = {
+  /** Primary heritage band: the full pattern. Header, hero transitions, footer, major section boundaries. */
+  band: 'dhaka-band.webp', bandVertical: 'dhaka-band-v.webp', bandRatio: 339 / 240,
+  /** Secondary trim: the selvedge and bead row only. Cards, separators, booking, menu transitions. */
+  trim: 'dhaka-trim.webp', trimVertical: 'dhaka-trim-v.webp', trimRatio: 477 / 56,
+  /** Signature motif: one woven diamond. Headings, milestones, loading. */
+  motif: 'dhaka-motif.webp',
+} as const;
+
+/** Scoped CSS custom properties for the heritage design system. */
 export const heritageVars = `${Object.entries(heritage).map(([k, v]) => `--h-${k}:${v}`).join(';')};--hf-display:${heritageFont.display};--hf-ui:${heritageFont.ui};--hf-nepali:${heritageFont.nepali};--h-band:${heritageBand()};--h-band-v:${heritageBand(true)};--h-grain:${paperGrain};--h-shadow-card:${heritageShadow.card};--h-shadow-lift:${heritageShadow.lift};--h-ease:${motion.easeOut};--h-fast:${motion.durationMs.fast}ms;--h-base:${motion.durationMs.base}ms;--h-slow:${motion.durationMs.slow}ms`;

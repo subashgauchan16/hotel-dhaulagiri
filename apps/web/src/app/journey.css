@@ -1,0 +1,62 @@
+/* The walk-in film at /journey keeps its dark cinema look. Legacy colours and fonts (--c-*, --f-*) are used only here. */
+html.journey-lock, html.journey-lock body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.journey { color: var(--c-ivory); font: 400 16px/1.55 var(--f-body); }
+.journey h1, .journey h2, .journey h3 { font-family: var(--f-display); font-weight: 400; letter-spacing: -.03em; line-height: .98; color: inherit; }
+.journey .np { font-family: var(--f-nepali); font-weight: 600; color: var(--c-gold); }
+.journey .pill { display: inline-flex; align-items: center; gap: 8px; min-height: 0; border: 1px solid currentColor; border-radius: 999px; padding: 11px 20px; font: 500 12px/1 var(--f-label); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; background: none; color: inherit; cursor: pointer; box-shadow: none; }
+.journey .pill.fill { background: var(--c-rose); border-color: var(--c-rose); color: var(--c-charcoal); }
+.journey .price { font-family: var(--f-label); font-weight: 600; color: inherit; }
+.journey .tag { color: inherit; }
+/* ---- journey ---- */
+.journey { position: fixed; inset: 0; overflow: hidden; background: #100b0a; }
+.scene { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s .7s; }
+.scene.on { opacity: 1; visibility: visible; transition: opacity .7s ease; z-index: 2; }
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bg.dim { filter: brightness(.42); }
+.shade { position: absolute; inset: 0; background: linear-gradient(rgba(23,6,8,.55), rgba(23,6,8,0) 28%), linear-gradient(rgba(23,6,8,0) 38%, rgba(23,6,8,.93)); }
+.copy { position: absolute; left: var(--gut); right: calc(var(--gut) + 14px); bottom: clamp(64px, 11vh, 110px); display: grid; gap: 14px; justify-items: start; }
+.copy h1, .copy h2 { font-size: clamp(42px, 7.6vw, 108px); max-width: 15ch; }
+.copy p { max-width: 38ch; color: rgba(241,232,216,.9); }
+.copy .np { font-size: clamp(20px, 3vw, 30px); }
+.rise { transform: translateY(26px); opacity: 0; transition: transform .8s var(--ease) .15s, opacity .8s ease .15s; }
+.scene.on .rise { transform: none; opacity: 1; }
+.scene.on .d2 { transition-delay: .3s; } .scene.on .d3 { transition-delay: .45s; } .scene.on .d4 { transition-delay: .6s; }
+.clip { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 40; opacity: 0; visibility: hidden; background: #100b0a; }
+.clip.play { opacity: 1; visibility: visible; }
+.dots { position: fixed; right: 10px; top: 50%; transform: translateY(-50%); z-index: 50; display: grid; gap: 4px; }
+.dots button { all: unset; cursor: pointer; width: 18px; height: 18px; display: grid; place-items: center; }
+.dots button::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--c-ivory); opacity: .35; transition: all .3s; }
+.dots button[aria-current="true"]::before { opacity: 1; height: 16px; border-radius: 3px; }
+.dots button:focus-visible { outline: 2px solid var(--c-rose); }
+.next { all: unset; position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(23,6,8,.5); font: 500 10px/1 var(--f-label); letter-spacing: .24em; text-transform: uppercase; white-space: nowrap; }
+.next:focus-visible { outline: 2px solid var(--c-rose); outline-offset: 3px; }
+.next i { width: 1px; height: 18px; background: currentColor; transform-origin: top; animation: drip 2.2s ease-in-out infinite; }
+@keyframes drip { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+/* thalis scene */
+.dish { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: clamp(10px, 2.2vh, 22px); padding: calc(var(--navh) + 10px) calc(var(--gut) + 8px) clamp(58px, 9vh, 88px) var(--gut); background: radial-gradient(110% 62% at 50% 0%, var(--accent), #120d0c 74%); transition: opacity .7s ease, visibility 0s .7s, background .6s; }
+.dish-head { display: grid; justify-items: center; text-align: center; }
+.word { font: 700 min(22vw, 15vh)/.84 var(--f-label); text-transform: uppercase; color: #fff; }
+.dish-head .np { font-size: clamp(17px, 2.4vw, 24px); }
+.frame { position: relative; min-height: 0; }
+.shot { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 14px; border: 1px solid rgba(201,165,97,.55); box-shadow: 0 30px 70px -20px rgba(0,0,0,.8); opacity: 0; transform: scale(.96); transition: opacity .6s ease, transform .8s var(--ease); }
+.shot.on { opacity: 1; transform: none; }
+.dish-info { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 20px; }
+.dish-info p { grid-column: 1 / -1; max-width: 56ch; font-size: 15px; }
+.tabs { display: flex; gap: 6px; }
+.tabs button { all: unset; cursor: pointer; font: 500 13px/1 var(--f-label); letter-spacing: .18em; text-transform: uppercase; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); }
+.tabs button[aria-selected="true"] { background: #fff; color: var(--c-charcoal); border-color: #fff; }
+.tabs button:focus-visible { outline: 2px solid var(--c-rose); outline-offset: 2px; }
+/* family advert scene */
+.cabin-in { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: clamp(12px, 2.6vh, 24px); padding: calc(var(--navh) + 8px) var(--gut) 60px; text-align: center; }
+.cabin-in h2 { font-size: clamp(32px, 5vw, 60px); }
+.cabin-in > .np { font-size: clamp(18px, 2.6vw, 26px); }
+.tv { position: relative; width: min(100%, calc((100vh - 330px) * 16 / 9), 860px); min-width: 240px; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; border: 6px solid #0b0b0c; box-shadow: 0 0 0 1px #2a2a2c, 0 30px 80px rgba(0,0,0,.7), 0 0 90px rgba(227,148,128,.18); overflow: hidden; }
+.tv video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tv::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0) 45%, rgba(0,0,0,.7)); pointer-events: none; }
+.tv .ne { position: absolute; left: 0; right: 0; bottom: 22%; z-index: 1; font: 800 clamp(26px, 7vw, 70px)/1.05 var(--f-nepali); color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+.tv .ne b { color: #ff5a4d; }
+.tv .sub { position: absolute; left: 8px; right: 8px; bottom: 6%; z-index: 1; font: 500 clamp(11px, 2vw, 18px)/1.25 var(--f-body); color: #fff; }
+.tv .sub span { background: rgba(0,0,0,.6); padding: 3px 9px; border-radius: 3px; }
+.snd { all: unset; position: absolute; z-index: 2; top: 8px; right: 8px; cursor: pointer; font: 500 10px/1 var(--f-label); letter-spacing: .18em; text-transform: uppercase; background: rgba(0,0,0,.55); color: #fff; padding: 7px 9px; border-radius: 999px; }
+.snd:focus-visible { outline: 2px solid var(--c-rose); outline-offset: 2px; }
+

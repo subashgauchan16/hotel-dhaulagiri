@@ -1,9 +1,10 @@
 import Link from 'next/link';
+import { Loader } from '@/components/Heritage';
 import { HeritageBand } from './HeritagePattern';
 
 /** Shown while the card loads. */
 export function RewardsSkeleton() {
-  return <div className="rw-skel" aria-busy="true" aria-label="Loading your card"><span /><span /><span /></div>;
+  return <div className="rw-wait"><Loader label="Finding your card" /></div>;
 }
 
 /** Shown when there is no member to show: not signed in, or membership could not be read. */
