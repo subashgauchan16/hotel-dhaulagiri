@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { MEDIA, MEDIA_STATUS_LABEL, type MediaCategory, type MediaSlot } from '@dhaulagiri/core';
+import { APPROVAL_LABEL, FOOD_ASSETS, MEDIA, MEDIA_STATUS_LABEL, itemBySlug, type MediaCategory, type MediaSlot } from '@dhaulagiri/core';
 import { PageHead, Stat, Status } from '@/components/ui';
 
 export const metadata: Metadata = { title: 'Media library' };
@@ -18,6 +18,27 @@ export default function Media() {
         <Stat label="Waiting for a real photograph" value={String(toReplace)} tone="warn" note="AI or generated pictures in use" />
         <Stat label="Photographs and drawings in place" value={String(MEDIA.length - toReplace)} tone="good" />
       </div>
+      <section className="panel scroll"><h2>Food and drink: one set of pictures per menu item</h2>
+        <p className="panel-note">The website's food showcase, menu cards and dish pages all read these fields. Replacing a file here changes the picture everywhere; layout and animation are not touched. Empty fields are optional and not yet made.</p>
+        <table className="media">
+          <thead><tr><th>Picture</th><th>Menu item</th><th>Original</th><th>Isolated (cut-out)</th><th>Hero</th><th>Thumbnail</th><th>Depth map</th><th>Film</th><th>3D model</th><th>Focal point</th><th>Description for screen readers</th><th>Approval</th><th>Notes</th><th>Actions</th></tr></thead>
+          <tbody>{FOOD_ASSETS.map(a => { const none = <em>none</em>; return (
+            <tr key={a.slug}>
+              <td><span className={`thumb${a.isolated ? ' cut' : ''}`}>{a.thumbnail ? <img src={`/media/${a.thumbnail}`} alt="" loading="lazy" /> : null}</span></td>
+              <td><b>{itemBySlug(a.slug)?.name ?? a.slug}</b><br /><code>{a.slug}</code></td>
+              <td>{a.original ? <code>{a.original}</code> : none}</td>
+              <td>{a.isolated ? <code>{a.isolated}</code> : none}</td>
+              <td>{a.hero ? <code>{a.hero}</code> : none}</td>
+              <td>{a.thumbnail ? <code>{a.thumbnail}</code> : none}</td>
+              <td>{a.depthMap ?? none}</td><td>{a.video ?? none}</td><td>{a.model ?? none}</td>
+              <td>{a.focus[0]}% / {a.focus[1]}%</td>
+              <td>{a.alt || none}</td>
+              <td><Status tone={a.approval === 'approved' ? 'good' : 'warn'}>{APPROVAL_LABEL[a.approval]}</Status></td>
+              <td>{a.note}</td>
+              <td><button type="button" disabled title="Needs storage and sign-in">Replace</button></td>
+            </tr>); })}</tbody>
+        </table>
+      </section>
       {GROUPS.map(([id, name]) => {
         const rows = MEDIA.filter(m => m.category === id); if (!rows.length) return null;
         return (

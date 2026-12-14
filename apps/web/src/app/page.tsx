@@ -4,6 +4,7 @@ import { DhakaBand, Motif } from '@/components/Heritage';
 import { Price } from '@/components/Price';
 import { Reveal } from '@/components/Reveal';
 import { SlotImage } from '@/components/SlotImage';
+import { ThaliStage } from '@/components/ThaliStage';
 import { ThakaliFlag } from '@/components/ThakaliFlag';
 import { MembershipCard } from '@/components/rewards/MembershipCard';
 import './rewards/rewards.css';
@@ -27,19 +28,7 @@ export default function Home() {
         <DhakaBand />
       </section>
 
-      <Reveal as="section" className="hm-dine" labelledBy="dine-h">
-        <div className="hm-in">
-          <figure><SlotImage slot="home.dining" sizes="(min-width: 900px) 600px, 100vw" /><DhakaBand vertical /></figure>
-          <div className="hm-copy">
-            <p className="hm-kick eyebrow"><Motif size={18} />The Thakali table</p>
-            <p className="np gold" lang="ne">खाना खानुभयो?</p>
-            <h2 id="dine-h">Rice in the middle, and everything we cook around it.</h2>
-            <p className="lede">A thali comes whole. Add chicken or mutton, or keep it to vegetables: nothing is missing either way.</p>
-            <ul className="hm-parts" aria-label="On every thali">{thali.parts?.slice(0, 8).map(p => <li key={p.name} title={p.gloss}>{p.name}</li>)}</ul>
-            <div className="row"><Link className="pill solid" href="/menu">The menu</Link><Link className="pill" href="/build">Build your thali</Link><Link className="pill" href="/table">Book a table</Link></div>
-          </div>
-        </div>
-      </Reveal>
+<ThaliStage kicker="The Thakali table" title={<>Rice in the middle, and everything we cook around it.</>} lede="A thali comes whole. Add chicken or mutton, or keep it to vegetables: nothing is missing either way." />
 
       <Reveal as="section" className="hm-sig" labelledBy="sig-h">
         <div className="hm-in hm-sig-head"><div><p className="eyebrow">Food and drinks</p><h2 id="sig-h">What we are known for.</h2></div><Link className="pill" href="/menu">Everything we serve</Link></div>

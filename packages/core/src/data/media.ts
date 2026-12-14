@@ -20,7 +20,7 @@ export interface MediaSlot {
 export const MEDIA: MediaSlot[] = [
   { id: 'home.hero', file: 'street.jpg', category: 'hotel', alt: 'Hotel Dhaulagiri at dusk, its blue signboard lit above the open door.', focus: [50, 42], aspect: { mobile: '9:16', desktop: '16:9' }, minWidth: 2400, status: 'provisional-ai', usedOn: ['/'],
     brief: 'The real front of the hotel at dusk with the signboard lit and the door open. Leave the lower third calm for the headline.' },
-  { id: 'home.dining', file: 'thali-mutton.jpg', category: 'food', alt: 'A mutton Thakali thali: rice in the middle, ringed by dal, curries, greens, pickles and papad.', focus: [50, 50], aspect: { mobile: '4:3', desktop: '4:3' }, minWidth: 1800, status: 'owner-generated', usedOn: ['/', '/menu'],
+  { id: 'home.dining', file: 'thali-mutton.jpg', category: 'food', alt: 'A mutton Thakali thali: rice in the middle, ringed by dal, curries, greens, pickles and papad.', focus: [50, 50], aspect: { mobile: '4:3', desktop: '4:3' }, minWidth: 1800, status: 'owner-generated', usedOn: ['/menu'],
     brief: 'A full thali from above at a slight angle on a timber table, warm side light, a Dhaka cloth at one edge.' },
   { id: 'home.stay', file: 'room-2.jpg', category: 'accommodation', alt: 'A twin room with two made beds and pale blue walls.', focus: [50, 55], aspect: { mobile: '4:3', desktop: '21:9' }, minWidth: 2400, status: 'provisional-ai', usedOn: ['/', '/rewards'],
     brief: 'A real room, wide, from the doorway in daylight with the beds made. Show only what the room has.' },

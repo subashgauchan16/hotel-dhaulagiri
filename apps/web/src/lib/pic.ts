@@ -14,3 +14,19 @@ export function pic(file: string | null | undefined, sizes = '100vw'): { src: st
   const base = file.replace(/\.\w+$/, '');
   return { src: `/media/${file}`, srcSet: m.widths.map(w => `/media/w/${base}-${w}.webp ${w}w`).join(', '), sizes };
 }
+
+import food from './food-manifest.json';
+
+const F = food as Record<string, { widths: number[]; w: number; h: number }>;
+
+/**
+ * Props for an <img> of an isolated food picture (transparent background) by menu slug, or null when the item
+ * has none yet. Copies are made by scripts/make-food-assets.py from the masters in assets/source/food.
+ * Width and height are the picture's own, so the browser holds its space before it loads.
+ */
+export function iso(slug: string, sizes = '100vw'): { src: string; srcSet: string; sizes: string; width: number; height: number } | null {
+  const m = F[slug];
+  if (!m) return null;
+  const mid = m.widths.includes(800) ? 800 : m.widths[m.widths.length - 1];
+  return { src: `/media/food/${slug}-${mid}.webp`, srcSet: m.widths.map(w => `/media/food/${slug}-${w}.webp ${w}w`).join(', '), sizes, width: m.w, height: m.h };
+}

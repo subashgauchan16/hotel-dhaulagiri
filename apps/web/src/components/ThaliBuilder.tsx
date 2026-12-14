@@ -2,7 +2,8 @@
 import { useState } from 'react';
 import { THALI_BASES, THALI_EXTRAS, thaliNote, thaliTotal, type ExtraPicks } from '@dhaulagiri/core';
 import { useCurrency } from './Providers';
-import { pic } from '@/lib/pic';
+import { iso } from '@/lib/pic';
+import '../app/food.css';
 
 /** Pick a thali, add extras, see the plate fill and the total add up. Makes a note; sends nothing. */
 export function ThaliBuilder() {
@@ -15,17 +16,17 @@ export function ThaliBuilder() {
   const change = (id: string, d: number, max: number) => { setNote(''); setPicks(p => ({ ...p, [id]: Math.max(0, Math.min(max, (p[id] ?? 0) + d)) })); };
   const chosen = THALI_EXTRAS.filter(e => (picks[e.id] ?? 0) > 0);
   const total = thaliTotal(base, picks, plates);
+  const plate = iso(b.slug, '(min-width: 900px) 38vw, 88vw');
   return (
     <div className="builder">
       <div className="plate-wrap">
-        <div className="plate" role="img" aria-label={`${b.name}${chosen.length ? ' with ' + chosen.map(e => e.name.toLowerCase()).join(', ') : ''}`}>
-          <img key={b.slug} {...pic(b.image, '(min-width: 900px) 420px, 70vw')} alt="" />
-          {THALI_EXTRAS.map((e, i) => {
-            const a = (-90 + i * (360 / THALI_EXTRAS.length)) * Math.PI / 180;
-            const n = picks[e.id] ?? 0;
-            return <span key={e.id} className={`bowl${n ? ' on' : ''}`} style={{ left: `${50 + 47 * Math.cos(a)}%`, top: `${50 + 47 * Math.sin(a)}%`, ['--tint' as string]: e.tint }}>{n > 1 ? <b>{n}</b> : null}</span>;
-          })}
+        <div className="bplate" role="img" aria-label={`${b.name}${chosen.length ? ' with ' + chosen.map(e => e.name.toLowerCase()).join(', ') : ''}`}>
+          <span className="bplate-shadow" />
+          {plate && <img key={b.slug} {...plate} alt="" />}
         </div>
+        <ul className="bextras" aria-hidden="true">
+          {chosen.map(e => <li key={e.id} style={{ ['--tint' as string]: e.tint }}><i />{e.name}{(picks[e.id] ?? 0) > 1 ? ` × ${picks[e.id]}` : ''}</li>)}
+        </ul>
         <p className="plate-cap"><span className="np" lang="ne">{b.nameNe}</span>{chosen.length ? ` + ${chosen.length} extra${chosen.length > 1 ? 's' : ''}` : ''}</p>
       </div>
 
@@ -36,7 +37,7 @@ export function ThaliBuilder() {
           <div className="bases" role="group" aria-label="Thali">
             {THALI_BASES.map(t => (
               <button key={t.slug} type="button" className="base" aria-pressed={t.slug === base} onClick={() => { setBase(t.slug); setNote(''); }}>
-                <img {...pic(t.image, '120px')} alt="" /><strong>{t.name.replace(' Thakali Thali', '')}</strong><span>{money(t.priceNpr)}</span>
+                <img src={`/media/food/${t.slug}-200.webp`} alt="" loading="lazy" /><strong>{t.name.replace(' Thakali Thali', '')}</strong><span>{money(t.priceNpr)}</span>
               </button>))}
           </div>
         </div>
