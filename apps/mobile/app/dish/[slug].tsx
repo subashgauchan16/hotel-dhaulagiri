@@ -3,7 +3,7 @@ import { Animated, Easing, Image, PanResponder, StyleSheet, View, AccessibilityI
 import { router, useLocalSearchParams } from 'expo-router';
 import { itemBySlug } from '@dhaulagiri/core';
 import { DemoNote, Pill, Price, Screen, Section, T, Tag } from '@/components/ui';
-import { media } from '@/lib/media';
+import { foodPic, media } from '@/lib/media';
 import { useApp } from '@/lib/state';
 import { color, motion, radius, space } from '@/lib/theme';
 
@@ -22,16 +22,18 @@ export default function Dish() {
     onPanResponderMove: (_, g) => tilt.setValue({ x: Math.max(-70, Math.min(70, g.dx)), y: 0 }),
     onPanResponderRelease: () => Animated.spring(tilt, { toValue: { x: 0, y: 0 }, useNativeDriver: true, ...motion.springSoft }).start(),
   })).current;
+  const cut = item ? foodPic(item.slug) : undefined;
   if (!item) return <Screen><T v="display">Not on the menu</T><T v="dim">That dish could not be found.</T><Pill label="Back to the menu" onPress={() => router.back()} style={{ marginTop: space.lg }} /></Screen>;
   return (
     <Screen>
       <Pill label="Close" onPress={() => router.back()} style={{ alignSelf: 'flex-start' }} />
       <View style={[st.stage, { backgroundColor: item.accent + '55' }]} {...pan.panHandlers}>
         <Animated.View style={{ width: '100%', alignItems: 'center', transform: [{ perspective: 800 }, { translateY: bob.interpolate({ inputRange: [0, 1], outputRange: [0, -8] }) }, { rotateY: tilt.x.interpolate({ inputRange: [-70, 70], outputRange: ['-16deg', '16deg'] }) }] }}>
-          {item.image ? <Image source={media(item.image)} style={item.cutout ? st.cutout : st.photo} resizeMode={item.cutout ? 'contain' : 'cover'} accessibilityLabel={`${item.name}: ${item.blurb}`} />
+          {cut ? <Image source={cut.src} style={cut.ratio < 0.9 ? st.cutout : { width: '92%', aspectRatio: cut.ratio }} resizeMode="contain" accessibilityLabel={`${item.name}: ${item.blurb}`} />
+            : item.image ? <Image source={media(item.image)} style={item.cutout ? st.cutout : st.photo} resizeMode={item.cutout ? 'contain' : 'cover'} accessibilityLabel={`${item.name}: ${item.blurb}`} />
             : <View style={st.missing}><T v="label">Photo needed</T></View>}
         </Animated.View>
-        <T v="label" style={st.note}>{item.image ? 'Photograph' : 'Placeholder'} · no 3D model yet</T>
+        <T v="label" style={st.note}>{cut ? 'Provisional picture' : item.image ? 'Photograph' : 'Placeholder'} · no 3D model yet</T>
       </View>
       <T v="nepali" style={{ marginTop: space.lg }}>{item.nameNe}</T>
       <T v="display">{item.name}</T>

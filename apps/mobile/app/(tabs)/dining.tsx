@@ -3,7 +3,8 @@ import { Image, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react
 import { router } from 'expo-router';
 import { CATEGORIES, itemBySlug, services, type MenuCategoryId, type MenuItem } from '@dhaulagiri/core';
 import { DemoNote, Pill, Price, Screen, Stepper, T, Tag } from '@/components/ui';
-import { media } from '@/lib/media';
+import { Deals } from '@/components/Deals';
+import { foodPic, media } from '@/lib/media';
 import { tap, useApp } from '@/lib/state';
 import { color, fonts, radius, space } from '@/lib/theme';
 
@@ -37,6 +38,7 @@ export default function Dining() {
             <T v="nepali" style={{ fontSize: 12, lineHeight: 16, color: color.oxblood }}>{ne}</T><T v="title" style={{ color: color.charcoal, fontSize: 19, lineHeight: 21 }}>{label}</T><T style={{ color: color.oxblood, fontSize: 16 }}>→</T>
           </Pressable>))}
       </View>
+      <Deals />
       <TextInput value={q} onChangeText={setQ} placeholder="Search dishes" placeholderTextColor={color.stone} accessibilityLabel="Search dishes" style={st.search} returnKeyType="search" />
       <View style={st.chips}>
         {[{ id: 'all' as const, name: 'All' }, ...CATEGORIES].map(c => (
@@ -52,7 +54,7 @@ export default function Dining() {
       {shown.map(i => (
         <View key={i.slug} style={st.item}>
           <Pressable accessibilityRole="button" accessibilityLabel={`${i.name}, details`} onPress={() => router.push(`/dish/${i.slug}`)} style={st.thumbWrap}>
-            {i.image ? <Image source={media(i.image)} style={st.thumb} resizeMode={i.cutout ? 'contain' : 'cover'} accessibilityIgnoresInvertColors /> : <View style={[st.thumb, st.noPhoto]}><T v="label" style={{ fontSize: 9 }}>Photo needed</T></View>}
+            {foodPic(i.slug) ? <Image source={foodPic(i.slug)!.src} style={st.thumb} resizeMode="contain" accessibilityIgnoresInvertColors /> : i.image ? <Image source={media(i.image)} style={st.thumb} resizeMode="cover" accessibilityIgnoresInvertColors /> : <View style={[st.thumb, st.noPhoto]}><T v="label" style={{ fontSize: 9 }}>Photo needed</T></View>}
           </Pressable>
           <View style={{ flex: 1, gap: 2 }}>
             <T v="title" style={{ fontSize: 21, lineHeight: 24 }}>{i.name}</T>
@@ -96,7 +98,7 @@ const st = StyleSheet.create({
   badge: { minWidth: 26, height: 26, borderRadius: 13, backgroundColor: color.oxblood, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
   badgeText: { color: color.ivory, fontFamily: fonts.labelBold, fontSize: 14, lineHeight: 16 },
   thumbWrap: { borderRadius: radius.md, overflow: 'hidden' },
-  thumb: { width: 92, height: 72, backgroundColor: color.oxblood },
+  thumb: { width: 92, height: 72, backgroundColor: '#163B2B' },
   noPhoto: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderStyle: 'dashed', borderColor: color.ivoryDim, borderRadius: radius.md },
   basket: { backgroundColor: color.ivory, borderRadius: radius.lg, padding: space.lg, gap: space.md, marginTop: space.xl },
   line: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },

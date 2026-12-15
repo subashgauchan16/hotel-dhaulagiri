@@ -4,7 +4,7 @@ import { DEMO_MEMBER, GREETING, MENU, SIGNATURE_SLUG, STORY_GUIDES, TIERS, nextT
 import { DemoNote, DhakaStrip, Pill, Price, Screen, Section, T } from '@/components/ui';
 import { FamilyFilm } from '@/components/FamilyFilm';
 import { Marquee } from '@/components/Marquee';
-import { media } from '@/lib/media';
+import { foodPic, media } from '@/lib/media';
 import { useApp } from '@/lib/state';
 import { color, radius, space } from '@/lib/theme';
 
@@ -59,7 +59,7 @@ export default function Home() {
           <View style={{ width: space.lg - space.md }} />
           {featured.map(i => (
             <Pressable key={i.slug} accessibilityRole="button" accessibilityLabel={`${i.name}, details`} onPress={() => router.push(`/dish/${i.slug}`)} style={st.card}>
-              <Image source={media(i.image)} style={st.cardImg} resizeMode="cover" accessibilityIgnoresInvertColors />
+              <Image source={foodPic(i.slug)?.src ?? media(i.image)} style={[st.cardImg, { backgroundColor: '#163B2B' }]} resizeMode={foodPic(i.slug) ? 'contain' : 'cover'} accessibilityIgnoresInvertColors />
               <View style={{ padding: space.md, gap: 2 }}><T v="title" style={{ fontSize: 21 }}>{i.name.split(' ')[0]} Thali</T><T v="nepali" style={{ fontSize: 13 }}>{i.nameNe}</T><Price npr={i.priceNpr} size={20} /></View>
             </Pressable>
           ))}

@@ -1,11 +1,11 @@
 # Meal deals: what is proposed and the selling rules behind them
 
-Branch `heritage-redesign`. Restore point before this work: branch `checkpoint/pre-offers`. Not deployed.
+Live on `main` since 14 December 2026. Restore point before this work: branch `checkpoint/pre-offers`.
 
-## The three proposed deals
+## The three deals
 
-All three are **proposals worked out from the menu prices**, not decisions. The site shows each with a
-"Proposed offer" label and says they are not on sale until the hotel agrees them.
+Worked out from the menu prices and **put on sale by the owner on 14 December 2026** at these prices, with the
+thali deal running 10 am to 2 pm hotel time. They went live with the website the same day.
 
 | Deal | What is in it | Bought separately | Deal price | Saving |
 |---|---|---|---|---|

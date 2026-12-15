@@ -30,11 +30,11 @@ export interface Offer {
 const COLD = ['cola', 'fanta', 'sprite'];
 export const OFFERS: Offer[] = [
   { id: 'thali-drink', name: 'Thali and a cold drink', nameNe: 'थाली र चिसो पेय', line: 'Any thali with a bottle of cola, Fanta or Sprite.',
-    choices: [{ label: 'Thali', options: ['chicken-thali', 'mutton-thali', 'veg-thali'] }, { label: 'Drink', options: COLD }], savingNpr: 31, status: 'sample', hours: { from: '10:00', to: '14:00' } },
+    choices: [{ label: 'Thali', options: ['chicken-thali', 'mutton-thali', 'veg-thali'] }, { label: 'Drink', options: COLD }], savingNpr: 31, status: 'confirmed', hours: { from: '10:00', to: '14:00' } },
   { id: 'momo-drink', name: 'Momo and a cold drink', nameNe: 'मःमः र चिसो पेय', line: 'A plate of momo with a bottle of cola, Fanta or Sprite.',
-    choices: [{ label: 'Momo', options: ['chicken-momo', 'veg-momo'] }, { label: 'Drink', options: COLD }], savingNpr: 21, status: 'sample' },
+    choices: [{ label: 'Momo', options: ['chicken-momo', 'veg-momo'] }, { label: 'Drink', options: COLD }], savingNpr: 21, status: 'confirmed' },
   { id: 'share-two', name: 'Plates to share, for two', nameNe: 'दुई जनाका लागि', line: 'Fried chicken, french fries and two cold drinks.',
-    choices: [{ label: 'Chicken', options: ['fried-chicken'] }, { label: 'Fries', options: ['french-fries'] }, { label: 'First drink', options: COLD }, { label: 'Second drink', options: COLD }], savingNpr: 81, status: 'sample' },
+    choices: [{ label: 'Chicken', options: ['fried-chicken'] }, { label: 'Fries', options: ['french-fries'] }, { label: 'First drink', options: COLD }, { label: 'Second drink', options: COLD }], savingNpr: 81, status: 'confirmed' },
 ];
 export interface OfferQuote { regularNpr: number; dealNpr: number; savingNpr: number; /** The saving as a whole percentage of the true total, rounded down so it is never overstated. */ percentOff: number }
 const price = (slug: string) => MENU.find(m => m.slug === slug);
